@@ -3,23 +3,23 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#071f36" />
-    <title>Orcasound Young Explorers - Option A Kiosk</title>
+    <meta name="theme-color" content="#172554" />
+    <title>Orcasound Young Explorers - Ocean Explorer Kiosk</title>
     <style>
       :root {
-        --ink: #071f36;
-        --ink-soft: #29485e;
-        --ocean: #075e78;
-        --ocean-dark: #073b56;
-        --aqua: #59d8ce;
-        --aqua-light: #dffbf6;
-        --foam: #f6fffd;
-        --sun: #ffca64;
-        --coral: #ff826e;
-        --purple: #6957b8;
+        --ink: #14213d;
+        --ink-soft: #3b4b6b;
+        --ocean: #1d4ed8;
+        --ocean-dark: #172554;
+        --aqua: #22d3ee;
+        --aqua-light: #ecfeff;
+        --foam: #fffaf0;
+        --sun: #fbbf24;
+        --coral: #fb7185;
+        --purple: #8b5cf6;
         --white: #fff;
-        --line: #cbe3e3;
-        --shadow: 0 18px 45px rgba(7, 31, 54, 0.12);
+        --line: #bae6fd;
+        --shadow: 0 18px 45px rgba(23, 37, 84, 0.16);
         --radius: 24px;
       }
 
@@ -593,6 +593,9 @@
         align-items: stretch;
         margin: 28px 0;
       }
+      .audio-lab.audio-only {
+        grid-template-columns: 1fr;
+      }
       .player-card {
         display: flex;
         flex-direction: column;
@@ -605,6 +608,9 @@
       .player-card audio {
         width: 100%;
         margin-top: 16px;
+      }
+      .player-card #mystery-play-button {
+        margin-top: clamp(12px, 2vh, 18px);
       }
       .headphone-note {
         margin: 0;
@@ -622,9 +628,10 @@
       }
       .spectrogram img {
         display: block;
-        width: 100%;
+        width: min(100%, 432px);
         height: auto;
         min-height: 0;
+        margin: auto;
         object-fit: contain;
       }
       .spectrogram figcaption {
@@ -719,6 +726,107 @@
         color: var(--sun);
         font-size: 1.25rem;
         letter-spacing: 0.25em;
+      }
+      .results-section .section-inner {
+        max-width: 920px;
+      }
+      body.kiosk-mode [data-kiosk-screen='results'] .section-inner {
+        max-width: 1240px;
+      }
+      body.kiosk-mode .section.results-section[data-kiosk-screen] {
+        padding-bottom: 92px;
+      }
+      .results-card {
+        padding: clamp(28px, 5vw, 64px);
+        border: 3px solid var(--aqua);
+        border-radius: 30px;
+        text-align: center;
+        background: linear-gradient(145deg, var(--white), var(--aqua-light));
+        box-shadow: var(--shadow);
+      }
+      .results-card h1 {
+        margin: 8px 0 18px;
+        font-size: clamp(2rem, 5vw, 4rem);
+      }
+      .final-results-card {
+        position: relative;
+        overflow: hidden;
+        padding: clamp(20px, 3vw, 38px);
+        border-color: var(--sun);
+        background: radial-gradient(
+            circle at 12% 18%,
+            rgba(255, 202, 100, 0.45),
+            transparent 24%
+          ),
+          radial-gradient(
+            circle at 88% 20%,
+            rgba(255, 130, 110, 0.28),
+            transparent 22%
+          ),
+          linear-gradient(145deg, var(--white), var(--aqua-light));
+      }
+      .results-celebration {
+        margin-bottom: 2px;
+        font-size: clamp(2rem, 4vw, 3.2rem);
+        line-height: 1;
+        filter: drop-shadow(0 8px 10px rgba(7, 31, 54, 0.14));
+      }
+      .final-results-card h1 {
+        margin: 4px 0 8px;
+        font-size: clamp(2rem, 4vw, 3.2rem);
+      }
+      .final-results-card .results-score {
+        font-size: clamp(1.6rem, 3vw, 2.3rem);
+      }
+      .final-results-card .results-stars {
+        margin: 6px 0;
+        font-size: clamp(1.4rem, 2.5vw, 2rem);
+      }
+      .final-results-card .results-message {
+        margin: 6px auto 12px;
+      }
+      #meet-results-message {
+        max-width: none;
+        color: var(--ocean-dark);
+        font-weight: 700;
+      }
+      #results-message {
+        max-width: none;
+        color: var(--ocean-dark);
+        font-weight: 700;
+      }
+      .results-badge {
+        display: inline-block;
+        margin: 0 0 4px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        color: var(--ink);
+        background: var(--sun);
+        font-weight: 900;
+      }
+      .results-score {
+        margin: 0;
+        color: var(--ocean-dark);
+        font-size: clamp(1.7rem, 4vw, 3rem);
+        font-weight: 900;
+      }
+      .results-stars {
+        margin: 12px 0;
+        color: #9b6500;
+        font-size: clamp(1.5rem, 3vw, 2.4rem);
+        letter-spacing: 0.18em;
+      }
+      .results-message {
+        max-width: 650px;
+        margin: 12px auto 24px;
+        color: var(--ink-soft);
+        font-size: clamp(1rem, 1.8vw, 1.25rem);
+      }
+      .results-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
       }
       @media (min-width: 900px) {
         .mission-shell:is(.scientist-mode, .explorer-mode) .mission-main {
@@ -820,7 +928,7 @@
           height: 200px;
         }
         .mission-shell.explorer-mode .answers {
-          grid-template-columns: repeat(3, minmax(0, 1fr));
+          grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.2fr) minmax(0, 1.1fr);
           margin: 6px 0;
         }
         .mission-shell.explorer-mode .answer {
@@ -944,6 +1052,7 @@
       }
       .pod-card-image {
         position: relative;
+        display: block;
         width: 100%;
         height: 155px;
         overflow: hidden;
@@ -2197,7 +2306,15 @@
         display: none;
       }
       body.kiosk-mode .mission-main:has(.reveal.show) #question-title {
-        display: none;
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+        border: 0;
       }
       body.kiosk-mode [data-kiosk-screen] {
         height: calc(100dvh - 81px);
@@ -2365,18 +2482,64 @@
         place-items: center;
         padding: 28px;
         color: var(--white);
-        background: radial-gradient(
+        background:         radial-gradient(
+            circle at 14% 22%,
+          rgba(251, 191, 36, 0.42),
+            transparent 22%
+          ),
+          radial-gradient(
+            circle at 88% 76%,
+          rgba(251, 113, 133, 0.34),
+            transparent 24%
+          ),
+          radial-gradient(
             circle at 75% 15%,
-            rgba(89, 216, 206, 0.25),
+          rgba(34, 211, 238, 0.32),
             transparent 30%
           ),
-          linear-gradient(145deg, #071f36, #075e78);
+        linear-gradient(145deg, #172554, #1d4ed8 55%, #0e7490);
       }
       .kiosk-start-screen[hidden] {
         display: none;
       }
+      .kiosk-welcome-bubble {
+        position: absolute;
+        z-index: 0;
+        border: 3px solid rgba(255, 255, 255, 0.42);
+        border-radius: 50%;
+        pointer-events: none;
+        animation: kiosk-bubble-drift 5s ease-in-out infinite;
+      }
+      .kiosk-welcome-bubble.one {
+        width: 16px;
+        height: 16px;
+        top: 13%;
+        left: 57%;
+      }
+      .kiosk-welcome-bubble.two {
+        width: 30px;
+        height: 30px;
+        top: 8%;
+        left: 68%;
+        animation-delay: -1.8s;
+      }
+      .kiosk-welcome-bubble.three {
+        width: 48px;
+        height: 48px;
+        top: 2%;
+        left: 81%;
+        animation-delay: -3.2s;
+      }
+      @keyframes kiosk-bubble-drift {
+        50% {
+          transform: translateY(-12px);
+          opacity: 0.68;
+        }
+      }
       .kiosk-welcome {
-        width: min(900px, 100%);
+        position: relative;
+        z-index: 1;
+        width: min(1400px, 100%);
         text-align: center;
       }
       .kiosk-welcome-art {
@@ -2391,11 +2554,45 @@
       }
       .kiosk-welcome p {
         max-width: 720px;
-        margin: 0 auto 26px;
+        margin: 0 auto 16px;
         color: #e2fbf8;
         font-size: clamp(1.1rem, 2vw, 1.4rem);
       }
+      .welcome-word-guide {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        max-width: 1200px;
+        margin: 0 auto 14px;
+      }
+      .kiosk-welcome .welcome-word-guide-title {
+        margin: 24px auto 8px;
+        color: var(--white);
+        font-size: clamp(1rem, 1.5vw, 1.2rem);
+        font-weight: 800;
+      }
+      .kiosk-welcome .welcome-word-guide p {
+        margin: 0;
+        padding: 10px 12px;
+        border: 2px solid rgba(255, 255, 255, 0.42);
+        border-radius: 16px;
+        color: var(--white);
+        background: rgba(7, 31, 54, 0.42);
+        font-size: clamp(0.82rem, 1.2vw, 1rem);
+        line-height: 1.35;
+      }
+      .welcome-word-guide strong {
+        display: block;
+        color: var(--sun);
+        font-size: 1.05em;
+      }
+      @media (min-width: 1100px) {
+        .kiosk-welcome h1 {
+          white-space: nowrap;
+        }
+      }
       .kiosk-start-button {
+        margin-top: 72px;
         min-width: min(360px, 90vw);
         min-height: 72px !important;
         font-size: 1.25rem;
@@ -2432,14 +2629,46 @@
         gap: 12px;
         margin-top: 24px;
       }
-      @media (max-height: 820px) and (min-width: 681px) {
+      body.kiosk-mode .mission-shell.explorer-mode .spectrogram {
+        height: min(34vh, 326px);
+      }
+      body.kiosk-mode .mission-shell.explorer-mode .spectrogram img {
+        flex: 0 1 auto;
+        max-height: calc(100% - 32px);
+      }
+      @media (max-height: 1000px) and (min-width: 681px) {
         .kiosk-welcome-art {
-          width: min(420px, 70vw);
-          margin-bottom: 6px;
+          width: min(400px, 62vw);
+          margin-bottom: 3px;
+        }
+        .kiosk-welcome h1 {
+          margin: 3px 0 7px;
+          font-size: clamp(2.5rem, 5vw, 4.1rem);
+        }
+        .welcome-word-guide {
+          margin-bottom: 10px;
+        }
+        .kiosk-welcome .welcome-word-guide p {
+          padding: 7px 10px;
+        }
+        .kiosk-start-button {
+          min-height: 62px !important;
+        }
+        .kiosk-note {
+          margin-top: 7px;
+        }
+      }
+      @media (max-height: 820px) and (min-width: 681px) {
+        body.kiosk-mode .mission-main .challenge-meter {
+          display: none;
+        }
+        .kiosk-welcome-art {
+          width: min(340px, 60vw);
+          margin-bottom: 3px;
         }
         .kiosk-welcome h1 {
           margin: 4px 0 8px;
-          font-size: clamp(2.6rem, 6vw, 4rem);
+          font-size: clamp(2.4rem, 5vw, 3.2rem);
         }
         .kiosk-welcome p {
           margin-bottom: 18px;
@@ -2475,7 +2704,11 @@
           margin: 8px 0;
         }
         body.kiosk-mode .mission-shell.explorer-mode .spectrogram {
-          height: 180px;
+          height: min(34vh, 326px);
+        }
+        body.kiosk-mode .mission-shell.explorer-mode .spectrogram img {
+          flex: 0 1 auto;
+          max-height: calc(100% - 32px);
         }
         body.kiosk-mode .mission-shell.scientist-mode .spectrogram {
           height: 90px;
@@ -2486,7 +2719,7 @@
         body.kiosk-mode
           .mission-shell.scientist-mode
           .mission-main:has(.reveal.show)
-          :is(.challenge-meter, #question-count, #question-title) {
+          :is(.challenge-meter, #question-count) {
           display: none;
         }
         body.kiosk-mode .mission-main:has(.reveal.show) .audio-lab {
@@ -2510,6 +2743,27 @@
         }
       }
       @media (max-width: 680px) {
+        .kiosk-welcome-art {
+          width: min(240px, 65vw);
+          margin-bottom: 2px;
+        }
+        .kiosk-welcome h1 {
+          margin: 2px 0 5px;
+          font-size: 2rem;
+        }
+        .welcome-word-guide {
+          grid-template-columns: 1fr;
+          gap: 5px;
+          margin-bottom: 8px;
+        }
+        .kiosk-welcome .welcome-word-guide-title {
+          margin-bottom: 4px;
+          font-size: 0.9rem;
+        }
+        .kiosk-welcome .welcome-word-guide p {
+          padding: 5px 8px;
+          font-size: 0.76rem;
+        }
         body.kiosk-mode .site-header {
           display: flex;
           padding: 10px 12px;
@@ -2571,7 +2825,22 @@
           padding: 6px 14px;
         }
         body.kiosk-mode .mission-main .challenge-meter {
-          margin-bottom: 6px;
+          display: none;
+        }
+        body.kiosk-mode #mission-instruction,
+        body.kiosk-mode .mission-main .player-card strong {
+          display: none;
+        }
+        body.kiosk-mode #question-title {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          padding: 0;
+          margin: -1px;
+          overflow: hidden;
+          clip: rect(0 0 0 0);
+          white-space: nowrap;
+          border: 0;
         }
         body.kiosk-mode .mission-main > :is(h1, h3) {
           margin: 4px 0;
@@ -2583,6 +2852,10 @@
         body.kiosk-mode .mission-main .audio-lab {
           display: block;
           margin: 8px 0;
+        }
+        body.kiosk-mode .mission-section .spectrogram:not([hidden]) {
+          display: flex;
+          height: 130px;
         }
         body.kiosk-mode .mission-main .player-card {
           padding: 12px;
@@ -2621,7 +2894,7 @@
         body.kiosk-mode
           .mission-shell.scientist-mode
           .mission-main:has(.reveal.show)
-          :is(.challenge-meter, #question-count, #question-title) {
+          :is(.challenge-meter, #question-count) {
           display: none;
         }
         body.kiosk-mode .mission-shell.scientist-mode .answer {
@@ -2789,13 +3062,418 @@
           font-size: 0.95rem;
         }
       }
+      body.kiosk-mode .meet-pods-section .section-inner {
+        max-width: 1080px;
+      }
+      .meet-question-card {
+        display: grid;
+        grid-template-columns: minmax(300px, 0.9fr) minmax(380px, 1.1fr);
+        height: min(54vh, 480px);
+        overflow: hidden;
+        border: 3px solid var(--aqua);
+        border-radius: 28px;
+        background: var(--white);
+        box-shadow: var(--shadow);
+      }
+      .meet-question-visual {
+        min-height: 0;
+        margin: 0;
+        background: var(--ink);
+      }
+      .meet-question-visual img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+      }
+      .meet-question-body {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: clamp(22px, 3vw, 32px);
+      }
+      .meet-question-count {
+        margin: 0 0 8px;
+        color: var(--ocean);
+        font-size: 0.82rem;
+        font-weight: 900;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .meet-question-body h2 {
+        margin: 0 0 18px;
+        font-size: clamp(1.5rem, 2.2vw, 2rem);
+        line-height: 1.2;
+      }
+      .meet-question-body h2.long-question {
+        font-size: clamp(1.3rem, 1.9vw, 1.75rem);
+        line-height: 1.2;
+      }
+      @media (min-width: 761px) {
+        .meet-question-body.long-question-layout,
+        .meet-question-body.answered-question {
+          padding-top: 22px;
+          padding-bottom: 22px;
+        }
+        .meet-question-body.long-question-layout h2,
+        .meet-question-body.answered-question h2 {
+          margin-bottom: 12px;
+        }
+      }
+      .meet-question-answers {
+        display: grid;
+        gap: 10px;
+      }
+      .meet-answer {
+        padding: 13px 18px;
+        border: 2px solid var(--line);
+        border-radius: 16px;
+        color: var(--ink);
+        background: var(--white);
+        font-size: 1rem;
+        font-weight: 900;
+        text-align: left;
+      }
+      .meet-answer:hover:not(:disabled),
+      .meet-answer:focus-visible {
+        border-color: var(--ocean);
+        background: var(--aqua-light);
+      }
+      .meet-answer.selected {
+        border-color: #9b6500;
+        background: #fff0bd;
+      }
+      .meet-answer.correct {
+        border-color: #167443;
+        background: #d9f2e2;
+      }
+      .meet-question-feedback {
+        flex-shrink: 0;
+        min-height: 3.2em;
+        margin: 8px 0 0;
+        color: var(--ink-soft);
+        font-weight: 800;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+      }
+      .meet-question-feedback:empty {
+        min-height: 0;
+        margin-top: 0;
+      }
+      @media (max-width: 680px) {
+        body.kiosk-mode .meet-pods-section .section-head {
+          display: block;
+          margin-bottom: 8px;
+        }
+        body.kiosk-mode .meet-pods-section .section-head h1 {
+          font-size: 1.65rem;
+        }
+        .meet-question-card {
+          grid-template-columns: 1fr;
+          height: auto;
+        }
+        .meet-question-visual {
+          min-height: 0;
+          height: 190px;
+        }
+        .meet-question-body {
+          padding: 12px 14px;
+        }
+        .meet-question-body h2 {
+          margin-bottom: 8px;
+          font-size: 1.25rem;
+        }
+        .meet-question-body h2.long-question {
+          font-size: 1.1rem;
+        }
+        .meet-question-count {
+          margin-bottom: 3px;
+          font-size: 0.7rem;
+        }
+        .meet-question-answers {
+          gap: 5px;
+        }
+        .meet-answer {
+          min-height: 44px !important;
+          padding: 6px 10px;
+          font-size: 0.82rem;
+          line-height: 1.2;
+        }
+        .meet-question-feedback {
+          min-height: 2.5em;
+          margin-top: 6px;
+          font-size: 0.78rem;
+        }
+      }
+      /* Pacific Adventure experiment: brighter Meet and Learn screen */
+      body.kiosk-mode .meet-pods-section {
+        background: radial-gradient(
+            circle at 10% 14%,
+            rgba(251, 191, 36, 0.3),
+            transparent 24%
+          ),
+          radial-gradient(
+            circle at 92% 18%,
+            rgba(251, 113, 133, 0.22),
+            transparent 25%
+          ),
+          linear-gradient(145deg, #ecfeff, #eef2ff 55%, #faf5ff);
+      }
+      body.kiosk-mode .meet-pods-section .section-kicker {
+        color: #7c3aed;
+      }
+      body.kiosk-mode .meet-pods-section .section-head p {
+        color: #334155;
+        font-weight: 700;
+      }
+      body.kiosk-mode .meet-pods-section .meet-question-card {
+        border: 4px solid #38bdf8;
+        box-shadow: 0 24px 55px rgba(79, 70, 229, 0.2);
+      }
+      body.kiosk-mode .meet-pods-section .meet-question-body {
+        background: linear-gradient(155deg, #ffffff, #eef2ff 62%, #fff7ed);
+      }
+      body.kiosk-mode .meet-pods-section .meet-question-count {
+        align-self: flex-start;
+        padding: 6px 11px;
+        border-radius: 999px;
+        color: #ffffff;
+        background: #7c3aed;
+        box-shadow: 0 7px 16px rgba(124, 58, 237, 0.24);
+      }
+      body.kiosk-mode
+        .meet-pods-section
+        .meet-answer:not(.selected):not(.correct):nth-child(1) {
+        border-color: #22d3ee;
+        background: #ecfeff;
+      }
+      body.kiosk-mode
+        .meet-pods-section
+        .meet-answer:not(.selected):not(.correct):nth-child(2) {
+        border-color: #a78bfa;
+        background: #f5f3ff;
+      }
+      body.kiosk-mode
+        .meet-pods-section
+        .meet-answer:not(.selected):not(.correct):nth-child(3) {
+        border-color: #fb7185;
+        background: #fff1f2;
+      }
+      body.kiosk-mode .meet-pods-section .meet-question-feedback:not(:empty) {
+        padding: 9px 12px;
+        border-left: 5px solid #f59e0b;
+        border-radius: 0 12px 12px 0;
+        background: #fffbeb;
+      }
+      body.kiosk-mode [data-kiosk-screen='meet-results'] {
+        background: var(--foam);
+      }
+      body.kiosk-mode
+        [data-kiosk-screen='meet-results']
+        .section-inner {
+        max-width: 920px;
+      }
+      body.kiosk-mode [data-kiosk-screen='meet-results'] .results-card {
+        border-color: var(--sun);
+        background: radial-gradient(
+            circle at 12% 18%,
+            rgba(251, 191, 36, 0.45),
+            transparent 24%
+          ),
+          radial-gradient(
+            circle at 88% 20%,
+            rgba(251, 113, 133, 0.28),
+            transparent 22%
+          ),
+          linear-gradient(145deg, #ffffff, var(--aqua-light));
+        box-shadow: var(--shadow);
+      }
+      body.kiosk-mode
+        [data-kiosk-screen='meet-results']
+        .section-kicker {
+        display: inline;
+        padding: 0;
+        color: var(--ocean);
+        background: transparent;
+        box-shadow: none;
+      }
+      body.kiosk-mode [data-kiosk-screen='meet-results'] .results-stars {
+        color: #9b6500;
+      }
+      body.kiosk-mode [data-kiosk-screen='meet-results'] .results-message {
+        padding: 0;
+        border: 0;
+        background: transparent;
+      }
+      body.kiosk-mode .spectrogram figcaption {
+        text-align: center;
+      }
+      body.kiosk-mode .explorer-guide[hidden] {
+        display: none;
+      }
+      body.kiosk-mode .meet-question-visual img.show-full-image {
+        object-fit: contain;
+        background: #ffffff;
+      }
+      body.kiosk-mode .meet-question-card {
+        --meet-accent: #8b5cf6;
+        --meet-pop: #fbbf24;
+        position: relative;
+        border-color: var(--meet-accent);
+      }
+      body.kiosk-mode .meet-question-card[data-question-accent='1'] {
+        --meet-accent: #1d4ed8;
+        --meet-pop: #fb7185;
+      }
+      body.kiosk-mode .meet-question-card[data-question-accent='2'] {
+        --meet-accent: #e11d48;
+        --meet-pop: #22d3ee;
+      }
+      body.kiosk-mode .meet-question-card[data-question-accent='3'] {
+        --meet-accent: #15803d;
+        --meet-pop: #fbbf24;
+      }
+      body.kiosk-mode .meet-question-card[data-question-accent='4'] {
+        --meet-accent: #7c3aed;
+        --meet-pop: #22d3ee;
+      }
+      body.kiosk-mode .meet-question-body {
+        position: relative;
+        overflow: hidden;
+        background: radial-gradient(
+            circle at 92% 12%,
+            color-mix(in srgb, var(--meet-pop) 24%, transparent),
+            transparent 24%
+          ),
+          radial-gradient(
+            circle at 8% 92%,
+            color-mix(in srgb, var(--meet-accent) 15%, transparent),
+            transparent 28%
+          ),
+          linear-gradient(155deg, #ffffff, #eef2ff 62%, #fff7ed);
+      }
+      body.kiosk-mode .meet-question-count {
+        background: var(--meet-accent);
+      }
+
+      body.kiosk-mode .mission-shell.explorer-mode {
+        border-color: #7dd3fc;
+        background: linear-gradient(145deg, #ffffff, #f0f9ff);
+        box-shadow: 0 22px 48px rgba(14, 116, 144, 0.2);
+      }
+      body.kiosk-mode .mission-shell.explorer-mode .explorer-guide span {
+        border: 2px solid #bae6fd;
+        color: #17324d;
+        background: #f0f9ff;
+        transition: background 0.2s ease, border-color 0.2s ease,
+          color 0.2s ease, transform 0.2s ease;
+      }
+      body.kiosk-mode
+        .mission-shell.explorer-mode
+        .explorer-guide
+        span.active-step {
+        border-color: #2563eb;
+        color: #ffffff;
+        background: linear-gradient(135deg, #2563eb, #0ea5e9);
+        box-shadow: 0 7px 16px rgba(37, 99, 235, 0.22);
+        transform: translateY(-1px);
+      }
+      body.kiosk-mode
+        .mission-shell.explorer-mode
+        .explorer-guide
+        span.completed-step {
+        border-color: #22d3ee;
+        color: #164e63;
+        background: #cffafe;
+      }
+      body.kiosk-mode
+        .mission-shell.explorer-mode
+        .explorer-guide
+        span:nth-child(3).active-step {
+        border-color: #f59e0b;
+        color: #172554;
+        background: #fbbf24;
+        box-shadow: 0 7px 16px rgba(245, 158, 11, 0.24);
+      }
+      body.kiosk-mode .mission-shell.explorer-mode .player-card {
+        border: 3px solid #22d3ee;
+        background: linear-gradient(145deg, #173b75, #2563eb 72%, #0ea5e9);
+        box-shadow: 0 14px 28px rgba(37, 99, 235, 0.24);
+      }
+      body.kiosk-mode
+        .mission-shell.explorer-mode
+        .player-card
+        #mystery-play-button {
+        border-color: #67e8f9;
+        color: #172554;
+        background: #67e8f9;
+        box-shadow: 0 7px 16px rgba(34, 211, 238, 0.22);
+      }
+      body.kiosk-mode .mission-shell.explorer-mode .spectrogram {
+        border: 3px solid #22d3ee;
+        background: #ecfeff;
+        box-shadow: 0 14px 28px rgba(14, 116, 144, 0.15);
+      }
+      body.kiosk-mode .mission-shell.explorer-mode .spectrogram figcaption {
+        color: #164e63;
+        background: #cffafe;
+      }
+      body.kiosk-mode .mission-shell.explorer-mode .answer {
+        border-color: #9bdceb;
+        background: #f8fdff;
+      }
+      body.kiosk-mode .mission-shell.explorer-mode .answer:hover,
+      body.kiosk-mode .mission-shell.explorer-mode .answer.selected {
+        border-color: #2563eb;
+        background: #dbeafe;
+        box-shadow: 0 5px 12px rgba(37, 99, 235, 0.14);
+      }
+      body.kiosk-mode .mission-shell.explorer-mode .answer.correct {
+        border-color: #15803d;
+        color: #14532d;
+        background: #dcfce7;
+        box-shadow: 0 5px 12px rgba(21, 128, 61, 0.14);
+      }
+      body.kiosk-mode .mission-shell.explorer-mode #hint-button {
+        border-color: #fb7185;
+        color: #9f1239;
+        background: #fff1f2;
+      }
+      body.kiosk-mode .mission-shell.explorer-mode #hint-button:hover {
+        border-color: #e11d48;
+        background: #ffe4e6;
+      }
+      body.kiosk-mode .mission-shell.explorer-mode .reveal.learning {
+        border-color: #fb7185;
+        background: linear-gradient(135deg, #fff1f2, #fff7ed);
+      }
+      body.kiosk-mode .mission-shell.explorer-mode .reveal.learning h1 {
+        color: #9f1239;
+      }
+      body.kiosk-mode .mission-shell.explorer-mode .reveal.success {
+        border-color: #22c55e;
+        background: linear-gradient(135deg, #dcfce7, #ecfdf5);
+      }
+      body.kiosk-mode .mission-shell.explorer-mode .reveal.success h1 {
+        color: #166534;
+      }
+      @media (min-width: 900px) {
+        body.kiosk-mode
+          .mission-shell.explorer-mode
+          .explorer-guide {
+          grid-template-columns:
+            minmax(260px, 0.75fr) minmax(0, 0.625fr)
+            minmax(0, 0.625fr);
+          gap: 8px;
+        }
+      }
     </style>
   </head>
-  <body class="kiosk-mode">
+  <body class="kiosk-mode" data-kiosk-experience="listening">
     <a class="skip-link" href="#main" inert>Skip to the adventure</a>
 
     <header class="site-header" inert>
-      <a class="brand" href="#top" aria-label="Orcasound Young Explorers home">
+      <div class="brand" role="img" aria-label="Orcasound Young Explorers">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 60 60" role="img">
             <path
@@ -2809,17 +3487,10 @@
         <span class="brand-label"
           >Orcasound <strong>Young Explorers</strong></span
         >
-      </a>
+      </div>
       <div class="header-actions">
-        <span class="quiet-note">Option A · Kiosk mode</span>
+        <span class="quiet-note">Young Explorers · Kiosk mode</span>
         <div class="kiosk-controls">
-          <button
-            id="kiosk-fullscreen"
-            class="btn btn-small kiosk-control"
-            type="button"
-          >
-            Full screen
-          </button>
           <button
             id="kiosk-reset"
             class="btn btn-small kiosk-control"
@@ -2839,6 +3510,9 @@
       aria-labelledby="kiosk-welcome-title"
     >
       <div class="kiosk-welcome">
+        <span class="kiosk-welcome-bubble one" aria-hidden="true"></span>
+        <span class="kiosk-welcome-bubble two" aria-hidden="true"></span>
+        <span class="kiosk-welcome-bubble three" aria-hidden="true"></span>
         <svg
           class="kiosk-welcome-art"
           viewBox="0 0 700 360"
@@ -2877,20 +3551,24 @@
           />
         </svg>
         <span class="eyebrow">Orcasound Young Explorers</span>
-        <h1 id="kiosk-welcome-title">Ready to listen for orcas?</h1>
-        <p>
-          Hear real calls, meet J, K, and L pods, and choose a way to help
-          protect their ocean home.
-        </p>
+        <h1 id="kiosk-welcome-title">Ready to become an Ocean Explorer?</h1>
+        <h2 id="welcome-word-guide-title" class="welcome-word-guide-title">
+          A few things to know before you begin
+        </h2>
+        <div class="welcome-word-guide" aria-labelledby="welcome-word-guide-title">
+          <p><strong>Orca Pod</strong>An orca family group. Southern Resident Orcas live in J, K, and L Pods.</p>
+          <p><strong>Pod call</strong>Orca whales use calls to talk with their families. Scientists name call patterns S01, S16, and S19. S means Southern Resident. Numbers tell calls apart.</p>
+          <p><strong>Learn more</strong>Ask a museum guide or teacher about Orcasound calls. Southern Resident orcas are endangered and eat salmon. Bigg’s orcas eat seals and sea lions.</p>
+        </div>
         <button
           id="kiosk-begin"
           class="btn btn-primary kiosk-start-button"
           type="button"
         >
-          Tap to begin
+          Start my ocean mission
         </button>
         <small class="kiosk-note"
-          >No sign-in · No information is saved · Headphones recommended</small
+          >No sign-in · No information is saved · Listen, Look and Discover · Click to start</small
         >
       </div>
     </section>
@@ -3043,6 +3721,55 @@
       </div>
 
       <section
+        id="meet-pods"
+        class="section meet-pods-section"
+        aria-labelledby="meet-pods-title"
+        data-kiosk-screen="meet"
+        hidden
+      >
+        <div class="section-inner">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">First, meet the orcas</span>
+              <h1 id="meet-pods-title" tabindex="-1">Meet and learn</h1>
+            </div>
+            <p>Use each picture and clue to answer five quick questions before the sound game.</p>
+          </div>
+          <div class="meet-question-card">
+            <figure class="meet-question-visual">
+              <img id="meet-question-image" alt="" />
+            </figure>
+            <div class="meet-question-body">
+              <p id="meet-question-count" class="meet-question-count"></p>
+              <h2 id="meet-question-prompt" tabindex="-1"></h2>
+              <div id="meet-question-answers" class="meet-question-answers"></div>
+              <p id="meet-question-feedback" class="meet-question-feedback" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="meet-results"
+        class="section results-section"
+        aria-labelledby="meet-results-title"
+        data-kiosk-screen="meet-results"
+        hidden
+      >
+        <div class="section-inner">
+          <div class="results-card final-results-card">
+            <div class="results-celebration" aria-hidden="true">🔎 🐋 ⭐</div>
+            <span class="section-kicker">Meet mission complete!</span>
+            <h1 id="meet-results-title" tabindex="-1">Great work, Ocean Explorer!</h1>
+            <p id="meet-results-score" class="results-score" role="status"></p>
+            <div id="meet-results-stars" class="results-stars" aria-hidden="true"></div>
+            <p class="results-badge">Pod Explorer</p>
+            <p id="meet-results-message" class="results-message"></p>
+          </div>
+        </div>
+      </section>
+
+      <section
         id="choose-mode"
         class="section"
         aria-labelledby="mode-title"
@@ -3156,10 +3883,11 @@
               >
               <h1 id="question-title" tabindex="-1">What do you notice?</h1>
               <p id="mission-instruction">
-                Put on headphones at a comfortable volume. Play the clip, then
-                choose your best observation.
+                Start with a comfortable volume. Play the clip, then choose
+                your best observation.
               </p>
               <div
+                id="explorer-guide"
                 class="explorer-guide"
                 role="group"
                 aria-label="Three activity steps"
@@ -3175,19 +3903,26 @@
                     >Mystery clip #01 · Orca call S01</strong
                   >
                   <p id="clip-note" class="headphone-note">
-                    Three-second classroom clip from a real Orcasound recording.
+                    Continuous clip from a real Orcasound recording. Spoken introductions are excluded.
                     Short calls use neutral padding and are never repeated.
                     Nothing will autoplay.
                   </p>
+                  <button
+                    id="mystery-play-button"
+                    class="btn btn-secondary"
+                    type="button"
+                  >
+                    Play sound
+                  </button>
                   <audio
                     id="mystery-audio"
-                    controls
+                    hidden
                     preload="metadata"
                     aria-labelledby="clip-label"
                   >
                     <source
                       id="mystery-audio-source"
-                      src="audio/FO-S01-3s.wav"
+                      src="audio/FO-S01-no-voice.wav"
                       type="audio/wav"
                     />
                     Your browser does not support audio. The sound is a short,
@@ -3197,8 +3932,7 @@
                 <figure class="spectrogram">
                   <img
                     id="spectrogram-image"
-                    data-app-image="callcatalog/FO-S01.png"
-                    src="/images/callcatalog/FO-S01.png"
+                    data-app-image="callcatalog/FO-S01-no-voice.webp"
                     alt="Spectrogram of Southern Resident call S01 showing its frequency pattern over time"
                   />
                   <figcaption id="spectrogram-caption">
@@ -3223,6 +3957,7 @@
                   id="reveal-button"
                   class="btn btn-secondary"
                   type="button"
+                  hidden
                   disabled
                 >
                   Check my answer
@@ -3261,6 +3996,35 @@
       </section>
 
       <section
+        id="results"
+        class="section results-section"
+        aria-labelledby="results-title"
+        data-kiosk-screen="results"
+        hidden
+      >
+        <div class="section-inner">
+          <div class="results-card final-results-card">
+            <div class="results-celebration" aria-hidden="true">🌊 🐋 ⭐</div>
+            <span class="section-kicker">Ocean mission complete!</span>
+            <h1 id="results-title" tabindex="-1">You did it, Ocean Explorer!</h1>
+            <p id="results-score" class="results-score" role="status"></p>
+            <div id="results-stars" class="results-stars" aria-hidden="true"></div>
+            <p class="results-badge">Ocean Sound Detective</p>
+            <p id="results-message" class="results-message"></p>
+            <div class="results-actions">
+              <button
+                id="results-start-over"
+                class="btn btn-primary"
+                type="button"
+              >
+                Start over
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
         id="pods"
         class="section pods-section"
         aria-labelledby="pods-title"
@@ -3286,7 +4050,7 @@
             </div>
             <p
               data-explorer-text="Press play, read the clue, and choose a pod that could use the call. Some calls are shared."
-              data-scientist-text="Hear each three-second call and map it to a documented pod repertoire. More than one pod may use a call."
+              data-scientist-text="Hear each call clip and map it to a documented pod repertoire. More than one pod may use a call."
             >
               Press play, read the clue, and choose a pod that could use the
               call. Some calls are shared.
@@ -3356,7 +4120,6 @@
               <div class="mystery-pod-image">
                 <img
                   data-app-image="srkw2-3.jpg"
-                  src="/images/srkw2-3.jpg"
                   alt="Orca swimming at the surface with its tail and dorsal fin visible"
                 />
                 <span class="mystery-number">Mystery call 1</span>
@@ -3371,19 +4134,26 @@
                     >Clue:</strong
                   >
                   <span
-                    data-explorer-text="This pod is the smallest family. Its call can sound a little like a kitten."
-                    data-scientist-text="This is the smallest Southern Resident pod. Many listeners say its familiar call sounds a little like a kitten."
-                    >This pod is the smallest family. Its call can sound a
-                    little like a kitten.</span
+                    data-explorer-text="This pod is the smallest family. Listeners compare its call to a kitten; that is a sound comparison, not a scientific name."
+                    data-scientist-text="This is the smallest Southern Resident pod. Listeners compare its familiar call to a kitten; that is an analogy, not a scientific classification."
+                    >This pod is the smallest family. Listeners compare its
+                    call to a kitten; that is a sound comparison, not a
+                    scientific name.</span
                   >
                 </p>
+                <button
+                  class="btn btn-secondary pod-play-button"
+                  type="button"
+                >
+                  Play sound
+                </button>
                 <audio
                   class="mystery-pod-audio"
-                  controls
+                  hidden
                   preload="metadata"
-                  aria-label="Mystery call 1, S16, three-second recording"
+                  aria-label="Mystery call 1, S16, recording without spoken introduction"
                 >
-                  <source src="audio/FO-S16-3s.wav" type="audio/wav" />
+                  <source src="audio/FO-S16-no-voice.wav" type="audio/wav" />
                 </audio>
                 <div
                   class="mystery-guess"
@@ -3426,7 +4196,6 @@
               <div class="mystery-pod-image">
                 <img
                   data-app-image="orca-spyhop.JPG"
-                  src="/images/orca-spyhop.JPG"
                   alt="Orca spyhopping above calm water with mountains in the distance"
                 />
                 <span class="mystery-number">Mystery call 2</span>
@@ -3447,13 +4216,19 @@
                     far.</span
                   >
                 </p>
+                <button
+                  class="btn btn-secondary pod-play-button"
+                  type="button"
+                >
+                  Play sound
+                </button>
                 <audio
                   class="mystery-pod-audio"
-                  controls
+                  hidden
                   preload="metadata"
-                  aria-label="Mystery call 2, S19, three-second recording"
+                  aria-label="Mystery call 2, S19, recording without spoken introduction"
                 >
-                  <source src="audio/FO-S19-3s.wav" type="audio/wav" />
+                  <source src="audio/FO-S19-no-voice.wav" type="audio/wav" />
                 </audio>
                 <div
                   class="mystery-guess"
@@ -3490,13 +4265,12 @@
 
             <article
               class="mystery-pod-card"
-              data-call-id="S03"
+              data-call-id="S01"
               data-valid-pods="J Pod"
             >
               <div class="mystery-pod-image">
                 <img
-                  data-app-image="orca-from-above.png"
-                  src="/images/orca-from-above.png"
+                  data-app-image="orca-from-above.jpg"
                   alt="Orca seen from above, showing its black-and-white body pattern"
                 />
                 <span class="mystery-number">Mystery call 3</span>
@@ -3517,13 +4291,19 @@
                     short, song-like call.</span
                   >
                 </p>
+                <button
+                  class="btn btn-secondary pod-play-button"
+                  type="button"
+                >
+                  Play sound
+                </button>
                 <audio
                   class="mystery-pod-audio"
-                  controls
+                  hidden
                   preload="metadata"
-                  aria-label="Mystery call 3, S03, three-second recording"
+                  aria-label="Mystery call 3, S01, recording without spoken introduction"
                 >
-                  <source src="audio/FO-S03-3s.wav" type="audio/wav" />
+                  <source src="audio/FO-S01-no-voice.wav" type="audio/wav" />
                 </audio>
                 <div
                   class="mystery-guess"
@@ -3590,9 +4370,9 @@
               >
               <span
                 class="passport-stamp"
-                data-stamp="S03"
-                aria-label="S03 call badge not earned"
-                >S03</span
+                data-stamp="S01"
+                aria-label="S01 call badge not earned"
+                >S01</span
               >
             </div>
             <span id="passport-progress" class="passport-progress" role="status"
@@ -3726,7 +4506,7 @@
                   <track
                     default
                     kind="captions"
-                    src="videos/quiet-water-simulation-captions.vtt"
+                    data-caption-src="videos/quiet-water-simulation-captions.vtt"
                     srclang="en"
                     label="English"
                   />
@@ -3788,7 +4568,7 @@
                   <track
                     default
                     kind="captions"
-                    src="videos/healthy-salmon-food-web-captions.vtt"
+                    data-caption-src="videos/healthy-salmon-food-web-captions.vtt"
                     srclang="en"
                     label="English"
                   />
@@ -3852,7 +4632,7 @@
                   <track
                     default
                     kind="captions"
-                    src="videos/clean-water-actions-captions.vtt"
+                    data-caption-src="videos/clean-water-actions-captions.vtt"
                     srclang="en"
                     label="English"
                   />
@@ -4002,7 +4782,7 @@
               </h3>
               <p
                 data-explorer-text="Listen to more sounds from J, K, and L Pod. Do any calls sound alike?"
-                data-scientist-text="Hear Orcasound’s examples of the S03, S16, and S19 calls and compare their documented pod repertoires."
+                data-scientist-text="Hear Orcasound’s examples of the S01, S16, and S19 calls and compare their documented pod repertoires."
               >
                 Listen to more sounds from J, K, and L Pod. Do any calls sound
                 alike?
@@ -4204,7 +4984,6 @@
           <img
             class="certificate-orca"
             data-app-image="orca-spyhop.JPG"
-            src="/images/orca-spyhop.JPG"
             alt="Orca spyhopping above calm water with mountains in the distance"
           />
           <h3>Orca Ally</h3>
@@ -4295,12 +5074,10 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+    <script src="videos/offline-captions.js"></script>
     <script>
       ;(() => {
-        const imageAssetPath = (relativePath) =>
-          window.location.protocol === 'file:'
-            ? `../../public/images/${relativePath}`
-            : `/images/${relativePath}`
+        const imageAssetPath = (relativePath) => `images/${relativePath}`
 
         document.querySelectorAll('[data-app-image]').forEach((image) => {
           image.src = imageAssetPath(image.dataset.appImage)
@@ -4313,6 +5090,13 @@
           score: 0,
           answered: false,
           quizComplete: false,
+          quizAnswers: [],
+          meetIndex: 0,
+          meetAnswer: '',
+          meetAnswered: false,
+          meetAnswers: [],
+          meetQuestions: [],
+          sessionQuestions: [],
           pod: 'J Pod',
           podStamps: new Set(),
           action: 'help keep the ocean quieter and learn Be Whale Wise rules',
@@ -4322,21 +5106,21 @@
         const questionSets = {
           explorer: [
             {
+              group: 'sound',
               label: 'Listening game',
               title: 'What does this sound like?',
               instruction:
                 'Press play. Listen to the short sound. Then pick one answer.',
               prompt: 'What did you hear?',
               audio: true,
-              audioUrl: 'audio/FO-S01-3s.wav',
+              audioUrl: 'audio/FO-S01-no-voice.wav',
               clipLabel: 'Mystery clip #01 · Orca call S01',
-              spectrogramUrl: imageAssetPath('callcatalog/FO-S01.png'),
+              spectrogramUrl: imageAssetPath('callcatalog/FO-S01-no-voice.webp'),
               spectrogramAlt:
-                'Spectrogram of Southern Resident call S01 showing several connected bands that rise and fall over time',
+                'Sound picture showing several connected bands that rise and fall over time',
               choices: [
                 ['call', 'An orca call with a pattern'],
                 ['steady', 'One long sound that stays the same'],
-                ['unsure', 'I am not sure yet'],
               ],
               correct: 'call',
               answerTitle: 'You heard an orca call.',
@@ -4347,54 +5131,157 @@
               hint: 'Listen for a sound that changes like a tiny song.',
             },
             {
-              label: 'Ocean listening tool',
-              title: 'What recorded this sound?',
+              group: 'sound',
+              label: 'Sound pattern',
+              title: 'What changes during this call?',
               instruction:
-                'Orcasound listens from eight places around Puget Sound and the Salish Sea.',
-              prompt: 'Which tool listens underwater?',
+                'Play the sound and follow its shape from left to right.',
+              prompt: 'What do you notice in the sound and sound picture?',
               audio: true,
-              audioUrl: 'audio/FO-S02-3s.wav',
+              audioUrl: 'audio/FO-S02-no-voice.wav',
               clipLabel: 'Mystery clip #02 · Orca call S02',
-              spectrogramUrl: imageAssetPath('callcatalog/FO-S02.png'),
+              spectrogramUrl: imageAssetPath('callcatalog/FO-S02-no-voice.webp'),
               spectrogramAlt:
-                'Spectrogram of Southern Resident call S02 showing a distinct arrangement of frequency bands across time',
+                'Sound picture showing a distinct arrangement of bands across time',
               choices: [
-                ['microphone', 'An underwater microphone'],
-                ['camera', 'A camera in the sky'],
-                ['unsure', 'I am not sure yet'],
+                ['changes', 'The pattern changes over time'],
+                ['flat', 'The sound stays exactly flat'],
               ],
-              correct: 'microphone',
-              answerTitle: 'A hydrophone listens underwater.',
+              correct: 'changes',
+              answerTitle: 'The call has a changing pattern.',
               explanation:
-                'A hydrophone is an underwater microphone. It can record orcas, boats, waves, and rain.',
+                'The sound and the lines in its sound picture change as time moves from left to right.',
               advanced:
-                'A hydrophone records acoustic evidence from its location. It does not attach to a whale or automatically provide an exact animal position.',
-              hint: 'A microphone listens to sound. This special one works in water.',
+                'Researchers compare the recording and spectrogram instead of relying on one clue alone.',
+              hint: 'Follow the sound and the visible lines from left to right.',
             },
             {
-              label: 'Orca photo clues',
-              title: 'How can we tell orcas apart?',
+              group: 'sound',
+              label: 'Listen and look',
+              title: 'Which evidence matches this call?',
               instruction:
-                'Researchers look carefully at clear photographs of each orca.',
-              prompt: 'Which clue helps identify one orca?',
+                'Listen once, then look at how the sound picture changes.',
+              prompt: 'Which answer best matches the evidence?',
               audio: true,
-              audioUrl: 'audio/FO-S04-3s.wav',
+              audioUrl: 'audio/FO-S04-no-voice.wav',
               clipLabel: 'Mystery clip #03 · Orca call S04',
-              spectrogramUrl: imageAssetPath('callcatalog/FO-S04.png'),
+              spectrogramUrl: imageAssetPath('callcatalog/FO-S04-no-voice.webp'),
               spectrogramAlt:
-                'Spectrogram of Southern Resident call S04 showing multiple visible sound bands and changes through time',
+                'Sound picture showing multiple visible bands and changes through time',
               choices: [
-                ['fin', 'A clear photo of its fin and saddle patch'],
-                ['volume', 'How loud one call sounds'],
-                ['unsure', 'I am not sure yet'],
+                ['pattern', 'The call has several changing sound parts'],
+                ['steady', 'The call is one unchanging tone'],
               ],
-              correct: 'fin',
-              answerTitle: 'Each orca has special photo clues.',
+              correct: 'pattern',
+              answerTitle: 'The call contains changing sound parts.',
               explanation:
-                'Researchers compare the fin shape, small marks, and the light saddle patch behind the fin.',
+                'You can hear changes and see several bands in the sound picture. Both are evidence about the call.',
               advanced:
-                'The photo needs a suitable angle and enough detail, and a qualified source should confirm the match before the UI names an individual.',
-              hint: 'Look at the fin and the light patch just behind it.',
+                'A spectrogram shows frequency over time and helps make short sound patterns visible.',
+              hint: 'Look for more than one visible band or sound part.',
+            },
+            {
+              group: 'sound',
+              label: 'Listen for change',
+              title: 'Does this call stay exactly the same?',
+              instruction:
+                'Play the clip and notice whether its pattern changes.',
+              prompt: 'What is your best observation?',
+              audio: true,
+              audioUrl: 'audio/FO-S05-no-voice.wav',
+              clipLabel: 'Mystery clip · Orca call S05',
+              spectrogramUrl: imageAssetPath('callcatalog/FO-S05-no-voice.webp'),
+              spectrogramAlt:
+                'Sound picture showing frequency changes over time',
+              choices: [
+                ['changes', 'Its sound pattern changes'],
+                ['same', 'It stays exactly the same'],
+              ],
+              correct: 'changes',
+              answerTitle: 'The sound pattern changes.',
+              explanation:
+                'The call changes as it moves through time. Listening and looking can help you notice that pattern.',
+              advanced:
+                'Short calls can contain several frequency changes even when the whole clip lasts only a few seconds.',
+              hint: 'Listen from the beginning to the end for a change.',
+            },
+            {
+              group: 'pod',
+              label: 'Pod call mystery',
+              title: 'Which pod is known for this call?',
+              instruction:
+                'Play S01 and use the sound picture as another clue.',
+              prompt: 'Whose favorite call is S01?',
+              audio: true,
+              audioUrl: 'audio/FO-S01-no-voice.wav',
+              clipLabel: 'Pod call · S01',
+              spectrogramUrl: imageAssetPath('callcatalog/FO-S01-no-voice.webp'),
+              spectrogramAlt:
+                'Sound picture for S01 showing several connected bands over time',
+              choices: [
+                ['j', 'J Pod'],
+                ['k', 'K Pod'],
+                ['l', 'L Pod'],
+              ],
+              correct: 'j',
+              answerTitle: 'S01 is J Pod’s favorite call.',
+              explanation:
+                'J Pod is one of the three Southern Resident family groups. S01 is used almost exclusively by J Pod.',
+              advanced:
+                'A favorite call can strongly support pod identification, but researchers still consider the full evidence.',
+              hint: 'This pod’s name is the first letter in J, K, L.',
+            },
+            {
+              group: 'pod',
+              label: 'Pod call mystery',
+              title: 'Which pod is known for this call?',
+              instruction:
+                'Play S16 and listen for its high, changing pattern.',
+              prompt: 'Whose favorite call is S16?',
+              audio: true,
+              audioUrl: 'audio/FO-S16-no-voice.wav',
+              clipLabel: 'Pod call · S16',
+              spectrogramUrl: imageAssetPath('callcatalog/FO-S16-no-voice.webp'),
+              spectrogramAlt:
+                'Sound picture for S16 showing a high, changing pattern over time',
+              choices: [
+                ['j', 'J Pod'],
+                ['k', 'K Pod'],
+                ['l', 'L Pod'],
+              ],
+              correct: 'k',
+              answerTitle: 'S16 is K Pod’s favorite call.',
+              explanation:
+                'K Pod is the smallest Southern Resident family pod. “Kitten-like” is a listening comparison, not a scientific call name.',
+              advanced:
+                'S16 is strongly associated with K Pod, although call repertoires can overlap.',
+              hint: 'This is the middle letter in J, K, L.',
+            },
+            {
+              group: 'pod',
+              label: 'Pod call mystery',
+              title: 'Which pod is known for this call?',
+              instruction:
+                'Play S19 and listen for its changing call pattern.',
+              prompt: 'Whose favorite call is S19?',
+              audio: true,
+              audioUrl: 'audio/FO-S19-no-voice.wav',
+              clipLabel: 'Pod call · S19',
+              spectrogramUrl: imageAssetPath('callcatalog/FO-S19-no-voice.webp'),
+              spectrogramAlt:
+                'Sound picture for S19 showing several changing bands over time',
+              choices: [
+                ['j', 'J Pod'],
+                ['k', 'K Pod'],
+                ['l', 'L Pod'],
+              ],
+              correct: 'l',
+              answerTitle: 'S19 is L Pod’s favorite call.',
+              explanation:
+                'L Pod is the largest Southern Resident family pod and travels the farthest. S19 is its favorite call.',
+              advanced:
+                'The favorite-call lesson describes S19 as used almost exclusively by L Pod.',
+              hint: 'This pod’s name is the last letter in J, K, L.',
             },
           ],
           scientist: [
@@ -4405,9 +5292,9 @@
                 "Listen at a comfortable volume and focus on the sound's shape, timing, and repetition.",
               prompt: 'Which acoustic category best describes this clip?',
               audio: true,
-              audioUrl: 'audio/FO-S01-3s.wav',
+              audioUrl: 'audio/FO-S01-no-voice.wav',
               clipLabel: 'Research clip A · Orca call S01',
-              spectrogramUrl: imageAssetPath('callcatalog/FO-S01.png'),
+              spectrogramUrl: imageAssetPath('callcatalog/FO-S01-no-voice.webp'),
               spectrogramAlt:
                 'Spectrogram of Southern Resident call S01 showing several connected bands that rise and fall over time',
               choices: [
@@ -4431,9 +5318,9 @@
                 'A spectrogram turns sound into a visual display across time.',
               prompt: 'What information does a spectrogram primarily show?',
               audio: true,
-              audioUrl: 'audio/FO-S02-3s.wav',
+              audioUrl: 'audio/FO-S02-no-voice.wav',
               clipLabel: 'Research clip B · Orca call S02',
-              spectrogramUrl: imageAssetPath('callcatalog/FO-S02.png'),
+              spectrogramUrl: imageAssetPath('callcatalog/FO-S02-no-voice.webp'),
               spectrogramAlt:
                 'Spectrogram of Southern Resident call S02 showing a distinct arrangement of frequency bands across time',
               choices: [
@@ -4458,9 +5345,9 @@
               prompt:
                 'What is the strongest scientifically responsible conclusion?',
               audio: true,
-              audioUrl: 'audio/FO-S03-3s.wav',
+              audioUrl: 'audio/FO-S03-no-voice.wav',
               clipLabel: 'Research clip C · Orca call S03',
-              spectrogramUrl: imageAssetPath('callcatalog/FO-S03.png'),
+              spectrogramUrl: imageAssetPath('callcatalog/FO-S03-no-voice.webp'),
               spectrogramAlt:
                 'Spectrogram of Southern Resident call S03 showing a call pattern with visible frequency changes',
               choices: [
@@ -4489,9 +5376,9 @@
               prompt:
                 'Which approach would provide stronger location evidence than loudness from one hydrophone?',
               audio: true,
-              audioUrl: 'audio/FO-S04-3s.wav',
+              audioUrl: 'audio/FO-S04-no-voice.wav',
               clipLabel: 'Research clip D · Orca call S04',
-              spectrogramUrl: imageAssetPath('callcatalog/FO-S04.png'),
+              spectrogramUrl: imageAssetPath('callcatalog/FO-S04-no-voice.webp'),
               spectrogramAlt:
                 'Spectrogram of Southern Resident call S04 showing multiple visible sound bands and changes through time',
               choices: [
@@ -4523,9 +5410,9 @@
               prompt:
                 'Which workflow best protects scientific quality and operational safety?',
               audio: true,
-              audioUrl: 'audio/FO-S05-3s.wav',
+              audioUrl: 'audio/FO-S05-no-voice.wav',
               clipLabel: 'Research clip E · Orca call S05',
-              spectrogramUrl: imageAssetPath('callcatalog/FO-S05.png'),
+              spectrogramUrl: imageAssetPath('callcatalog/FO-S05-no-voice.webp'),
               spectrogramAlt:
                 "Spectrogram of Southern Resident call S05 showing the call's frequency pattern across the clip",
               choices: [
@@ -4552,7 +5439,169 @@
           ],
         }
 
-        const getQuestions = () => questionSets[state.mode]
+        const shuffle = (items) => {
+          const shuffled = [...items]
+          for (let index = shuffled.length - 1; index > 0; index -= 1) {
+            const swapIndex = Math.floor(Math.random() * (index + 1))
+            ;[shuffled[index], shuffled[swapIndex]] = [
+              shuffled[swapIndex],
+              shuffled[index],
+            ]
+          }
+          return shuffled
+        }
+
+        const meetQuestionPool = [
+          {
+            image: 'orca-from-above.jpg',
+            imageAlt: 'Orca seen from above in blue water',
+            prompt: 'What might an underwater microphone hear besides orcas?',
+            choices: [
+              ['ocean', 'Ships, humpback whales, and harbor seals'],
+              ['land', 'Lions and elephants'],
+              ['silence', 'Only silence'],
+            ],
+            correct: 'ocean',
+            explanation:
+              'The ocean is full of sounds. An underwater microphone, called a hydrophone, can hear ships, whales, seals, and other ocean sounds.',
+          },
+          {
+            image: 'srkw2-3.jpg',
+            imageAlt: 'Orca swimming at the surface',
+            prompt: 'How can people help scientists study ocean sounds?',
+            choices: [
+              [
+                'listen',
+                'Listen to live underwater microphones online and report interesting sounds',
+              ],
+              ['feed', 'Feed wild whales'],
+              ['follow', 'Follow whales in a boat'],
+            ],
+            correct: 'listen',
+            explanation:
+              'These reports help scientists study ocean sounds and protect marine animals.',
+          },
+          {
+            image: 'orca-spyhop.JPG',
+            imageAlt: 'Orca spyhopping above calm water',
+            prompt:
+              'At a Salish Sea listening station near San Juan Island, when were its first underwater microphones placed in the water?',
+            choices: [
+              ['2002', '2002'],
+              ['2012', '2012'],
+              ['2022', '2022'],
+            ],
+            correct: '2002',
+            explanation:
+              'The Orcasound Lab station first placed hydrophones in the water in 2002, just beyond the kelp near San Juan Island.',
+          },
+          {
+            image: 'callcatalog/FO-S04-no-voice.webp',
+            imageAlt: 'Colorful sound picture showing an orca call pattern',
+            prompt: 'What tool records sound underwater?',
+            choices: [
+              ['hydrophone', 'A hydrophone'],
+              ['camera', 'An underwater camera'],
+              ['satellite', 'A weather satellite'],
+            ],
+            correct: 'hydrophone',
+            explanation:
+              'A hydrophone is an underwater microphone. It can record orcas, boats, waves, and rain.',
+          },
+          {
+            image: 'srkw2-3.jpg',
+            imageAlt: 'Orca at the surface with its dorsal fin visible',
+            prompt: 'What photo clue identifies one orca?',
+            choices: [
+              ['fin', 'Its dorsal fin and saddle patch'],
+              ['volume', 'How loud one call sounds'],
+              ['place', 'The beach closest to the photo'],
+            ],
+            correct: 'fin',
+            explanation:
+              'Researchers compare fin shape, small marks, and the light saddle patch behind the fin.',
+          },
+          {
+            image: 'vessel-noise.jpg',
+            imageAlt: 'Orca swimming with a large ship in the distance',
+            prompt: 'Why do scientists study sounds made by boats and ships?',
+            choices: [
+              [
+                'noise',
+                'To learn how underwater noise affects marine animals',
+              ],
+              ['weather', 'To predict the weather'],
+              ['passengers', 'To count the people on each boat'],
+            ],
+            correct: 'noise',
+            explanation:
+              'Boat and ship noise travels underwater. Scientists study whether this noise makes it harder for whales to communicate and find food.',
+          },
+          {
+            image: 'hydrophone-map.png',
+            showFullImage: true,
+            imageAlt:
+              'Map showing underwater microphone locations around the Salish Sea',
+            prompt: 'Why are underwater microphones placed in different locations?',
+            choices: [
+              ['places', 'To listen for ocean sounds in different places'],
+              ['warmth', 'To make the water warmer'],
+              ['parking', 'To show boats where to park'],
+            ],
+            correct: 'places',
+            explanation:
+              'A group of underwater microphones lets people hear what is happening in different parts of the ocean. This group is called a hydrophone network.',
+          },
+        ]
+
+        const getMeetQuestions = () => {
+          if (!state.meetQuestions.length) {
+            state.meetQuestions = shuffle(meetQuestionPool)
+              .slice(0, 5)
+              .map((question) => ({
+                ...question,
+                choices: shuffle(question.choices),
+              }))
+          }
+          return state.meetQuestions
+        }
+
+        const buildExplorerQuestions = () => {
+          const pool = questionSets.explorer
+          const podQuestions = pool.filter((question) => question.group === 'pod')
+          const soundQuestions = shuffle(
+            pool.filter((question) => question.group === 'sound')
+          ).slice(0, 2)
+          const questions = shuffle([...podQuestions, ...soundQuestions]).map(
+            (question) => ({
+              ...question,
+              choices: shuffle(question.choices),
+            })
+          )
+          for (let index = 1; index < questions.length; index += 1) {
+            if (questions[index].audioUrl !== questions[index - 1].audioUrl)
+              continue
+            const swapIndex = questions.findIndex(
+              (candidate, candidateIndex) =>
+                candidateIndex > index &&
+                candidate.audioUrl !== questions[index - 1].audioUrl
+            )
+            if (swapIndex > index) {
+              ;[questions[index], questions[swapIndex]] = [
+                questions[swapIndex],
+                questions[index],
+              ]
+            }
+          }
+          return questions
+        }
+
+        const getQuestions = () => {
+          if (state.mode !== 'explorer') return questionSets[state.mode]
+          if (!state.sessionQuestions.length)
+            state.sessionQuestions = buildExplorerQuestions()
+          return state.sessionQuestions
+        }
 
         const callData = {
           S16: {
@@ -4564,9 +5613,10 @@
             repertoires: 'the L Pod repertoire',
             explanation: 'S19 is documented in the L Pod repertoire.',
           },
-          S03: {
+          S01: {
             repertoires: 'the J Pod repertoire',
-            explanation: 'S03 is documented in the J Pod repertoire.',
+            explanation:
+              'S01 is J Pod’s favorite call and is used almost exclusively by J Pod.',
           },
         }
 
@@ -4581,13 +5631,17 @@
           )
         }
 
-        const kioskScreens = [
-          document.querySelector('[data-kiosk-screen="welcome"]'),
-          document.querySelector('[data-kiosk-screen="mode"]'),
-          document.querySelector('[data-kiosk-screen="quiz"]'),
-          document.querySelector('[data-kiosk-screen="pods"]'),
-          document.querySelector('[data-kiosk-screen="protect"]'),
+        const kioskExperience = document.body.dataset.kioskExperience
+        const kioskScreenNames =
+          kioskExperience === 'ally'
+            ? ['protect']
+            : ['meet', 'meet-results', 'quiz', 'results']
+        const allKioskScreens = [
+          ...document.querySelectorAll('[data-kiosk-screen]'),
         ]
+        const kioskScreens = kioskScreenNames.map((screenName) =>
+          document.querySelector(`[data-kiosk-screen="${screenName}"]`)
+        )
         const podCards = [...document.querySelectorAll('.mystery-pod-card')]
         const actionItems = [...document.querySelectorAll('.action-item')]
         const kioskStepNavigation = document.getElementById(
@@ -4623,32 +5677,66 @@
 
         const updateKioskNavigation = () => {
           const screen = kioskScreens[kioskFlow.screenIndex].dataset.kioskScreen
-          kioskStepNavigation.hidden = screen === 'welcome'
-          kioskStepBack.disabled = screen === 'welcome'
+          if (screen === 'results') {
+            kioskStepNavigation.hidden = true
+            return
+          }
+          kioskStepNavigation.hidden = false
+          kioskStepBack.disabled = kioskFlow.screenIndex === 0
           kioskStepNext.hidden = false
           kioskStepNext.disabled = false
 
-          if (screen === 'mode') {
+          if (screen === 'meet') {
+            const meetQuestions = getMeetQuestions()
+            kioskStepBack.disabled = false
+            kioskStepStatus.innerHTML = `Meet and learn · Question ${
+              state.meetIndex + 1
+            } of ${meetQuestions.length}<small>Pictures, pods, and research tools</small>`
+            kioskStepNext.textContent =
+              state.meetIndex === meetQuestions.length - 1
+                ? 'See my Meet score →'
+                : 'Next Meet question →'
+            kioskStepNext.disabled = !state.meetAnswered
+          } else if (screen === 'meet-results') {
+            kioskStepStatus.innerHTML =
+              'Meet and learn complete<small>Next: listen for orca sounds</small>'
+            kioskStepNext.textContent = 'Start the Listening Game →'
+          } else if (screen === 'mode') {
             kioskStepStatus.innerHTML =
               'Choose your explorer path<small>Then continue to the sound mission</small>'
             kioskStepNext.textContent = 'Start mission →'
           } else if (screen === 'quiz') {
+            kioskStepBack.disabled =
+              state.quizIndex === 0 && kioskFlow.screenIndex === 0
             kioskStepStatus.innerHTML =
-              'Sound mission<small>Finish every question to continue</small>'
-            kioskStepNext.textContent = 'Continue to pod calls →'
-            kioskStepNext.disabled = !state.quizComplete
+              'Listening Game<small>Answer five sound questions</small>'
+            kioskStepNext.hidden = !state.answered
+            kioskStepNext.textContent =
+              state.quizIndex === getQuestions().length - 1
+                ? 'See my score →'
+                : 'Next question →'
+            kioskStepNext.disabled = !state.answered
           } else if (screen === 'pods') {
             const callId = podCards[kioskFlow.podIndex].dataset.callId
+            const isLastPod = kioskFlow.podIndex === podCards.length - 1
+            const isLastScreen =
+              kioskFlow.screenIndex === kioskScreens.length - 1
             kioskStepStatus.innerHTML = `Pod call ${
               kioskFlow.podIndex + 1
             } of ${
               podCards.length
             }<small>Earn the ${callId} badge to continue</small>`
             kioskStepNext.textContent =
-              kioskFlow.podIndex === podCards.length - 1
+              isLastPod && isLastScreen
+                ? 'Listening Game complete'
+                : isLastPod
                 ? 'Continue to Orca Ally actions →'
                 : 'Next pod call →'
             kioskStepNext.disabled = !state.podStamps.has(callId)
+            kioskStepNext.hidden =
+              isLastPod &&
+              isLastScreen &&
+              state.podStamps.has(callId)
           } else if (screen === 'protect' && !kioskFlow.review) {
             kioskStepStatus.innerHTML = `Orca Ally action ${
               kioskFlow.actionIndex + 1
@@ -4695,8 +5783,9 @@
             0,
             Math.min(screenIndex, kioskScreens.length - 1)
           )
-          kioskScreens.forEach((screen, index) => {
-            const active = index === kioskFlow.screenIndex
+          const activeScreen = kioskScreens[kioskFlow.screenIndex]
+          allKioskScreens.forEach((screen) => {
+            const active = screen === activeScreen
             screen.hidden = !active
             screen.setAttribute('data-kiosk-active', String(active))
           })
@@ -4707,7 +5796,34 @@
 
         const goToPreviousKioskStep = () => {
           const screen = kioskScreens[kioskFlow.screenIndex].dataset.kioskScreen
-          if (screen === 'pods' && kioskFlow.podIndex > 0) {
+          if (screen === 'meet') {
+            if (state.meetIndex === 0) {
+              state.meetAnswers[0] = ''
+              renderMeetQuestion()
+              showKioskWelcome()
+              return
+            }
+            state.meetIndex -= 1
+            state.meetAnswers[state.meetIndex] = ''
+            renderMeetQuestion(true)
+            return
+          } else if (screen === 'quiz') {
+            if (state.quizIndex === 0) {
+              showKioskScreen(kioskFlow.screenIndex - 1)
+              return
+            }
+            state.quizIndex -= 1
+            state.quizAnswers[state.quizIndex] = ''
+            state.score = getQuestions().reduce(
+              (score, question, index) =>
+                score +
+                Number(state.quizAnswers[index] === question.correct),
+              0
+            )
+            renderQuestion(true)
+            updateKioskNavigation()
+            return
+          } else if (screen === 'pods' && kioskFlow.podIndex > 0) {
             kioskFlow.podIndex -= 1
           } else if (screen === 'protect' && kioskFlow.review) {
             kioskFlow.review = false
@@ -4728,7 +5844,24 @@
         const goToNextKioskStep = () => {
           const screen = kioskScreens[kioskFlow.screenIndex].dataset.kioskScreen
           if (kioskStepNext.disabled) return
-          if (screen === 'pods' && kioskFlow.podIndex < podCards.length - 1) {
+          if (screen === 'quiz') {
+            nextQuestionButton.click()
+            return
+          } else if (
+            screen === 'meet' &&
+            state.meetIndex < getMeetQuestions().length - 1
+          ) {
+            state.meetIndex += 1
+            renderMeetQuestion(true)
+            return
+          } else if (screen === 'meet') {
+            renderMeetResults()
+            showKioskScreen(kioskFlow.screenIndex + 1)
+            return
+          } else if (
+            screen === 'pods' &&
+            kioskFlow.podIndex < podCards.length - 1
+          ) {
             kioskFlow.podIndex += 1
           } else if (
             screen === 'protect' &&
@@ -4753,19 +5886,133 @@
           .querySelector('.hero-actions .btn-primary')
           .addEventListener('click', (event) => {
             event.preventDefault()
-            showKioskScreen(1)
+            showKioskScreen(0)
           })
-        document.querySelector('.brand').addEventListener('click', (event) => {
-          event.preventDefault()
-          showKioskScreen(0)
-        })
         document
           .querySelector('.skip-link')
           .addEventListener('click', (event) => {
             event.preventDefault()
-            showKioskScreen(1)
+            showKioskScreen(0)
           })
         showKioskScreen(0, false)
+
+        const meetQuestionImage = document.getElementById(
+          'meet-question-image'
+        )
+        const meetQuestionPrompt = document.getElementById(
+          'meet-question-prompt'
+        )
+        const meetQuestionAnswers = document.getElementById(
+          'meet-question-answers'
+        )
+        const meetQuestionFeedback = document.getElementById(
+          'meet-question-feedback'
+        )
+
+        const renderMeetQuestion = (moveFocus = false) => {
+          const questions = getMeetQuestions()
+          const question = questions[state.meetIndex]
+          const savedAnswer = state.meetAnswers[state.meetIndex] || ''
+          meetQuestionImage.closest('.meet-question-card').dataset.questionAccent =
+            String(state.meetIndex % 5)
+          state.meetAnswer = savedAnswer
+          state.meetAnswered = Boolean(savedAnswer)
+          meetQuestionPrompt.parentElement.classList.toggle(
+            'answered-question',
+            state.meetAnswered
+          )
+          document.getElementById(
+            'meet-question-count'
+          ).textContent = `Question ${state.meetIndex + 1} of ${questions.length}`
+          meetQuestionImage.classList.toggle(
+            'show-full-image',
+            question.showFullImage || question.image.includes('callcatalog/')
+          )
+          meetQuestionImage.src = imageAssetPath(question.image)
+          meetQuestionImage.alt = question.imageAlt
+          meetQuestionPrompt.classList.toggle(
+            'long-question',
+            question.prompt.length > 80
+          )
+          meetQuestionPrompt.parentElement.classList.toggle(
+            'long-question-layout',
+            question.prompt.length > 80
+          )
+          meetQuestionPrompt.textContent = question.prompt
+          meetQuestionAnswers.replaceChildren()
+          question.choices.forEach(([value, text]) => {
+            const button = document.createElement('button')
+            button.className = 'meet-answer'
+            button.type = 'button'
+            button.dataset.answer = value
+            button.textContent = text
+            button.disabled = state.meetAnswered
+            if (state.meetAnswered) {
+              button.classList.toggle('selected', value === savedAnswer)
+              button.classList.toggle('correct', value === question.correct)
+              button.hidden =
+                value !== savedAnswer && value !== question.correct
+            }
+            button.addEventListener('click', () => {
+              if (state.meetAnswered) return
+              state.meetAnswer = value
+              state.meetAnswered = true
+              meetQuestionPrompt.parentElement.classList.add(
+                'answered-question'
+              )
+              state.meetAnswers[state.meetIndex] = value
+              meetQuestionAnswers
+                .querySelectorAll('.meet-answer')
+                .forEach((answerButton) => {
+                  answerButton.disabled = true
+                  answerButton.classList.toggle(
+                    'selected',
+                    answerButton.dataset.answer === value
+                  )
+                  answerButton.classList.toggle(
+                    'correct',
+                    answerButton.dataset.answer === question.correct
+                  )
+                  answerButton.hidden =
+                    answerButton.dataset.answer !== value &&
+                    answerButton.dataset.answer !== question.correct
+                })
+              meetQuestionFeedback.textContent = `${
+                value === question.correct ? 'Correct! ' : 'Good try! '
+              }${question.explanation}`
+              updateKioskNavigation()
+            })
+            meetQuestionAnswers.appendChild(button)
+          })
+          meetQuestionFeedback.textContent = state.meetAnswered
+            ? `${
+                savedAnswer === question.correct ? 'Correct! ' : 'Good try! '
+              }${question.explanation}`
+            : ''
+          updateKioskNavigation()
+          if (moveFocus) meetQuestionPrompt.focus({ preventScroll: true })
+        }
+
+        const renderMeetResults = () => {
+          const questions = getMeetQuestions()
+          const score = questions.reduce(
+            (total, question, index) =>
+              total + Number(state.meetAnswers[index] === question.correct),
+            0
+          )
+          document.getElementById(
+            'meet-results-score'
+          ).textContent = `You scored ${score} out of ${questions.length}`
+          document.getElementById('meet-results-stars').textContent = `${'★'.repeat(
+            score
+          )}${'☆'.repeat(questions.length - score)}`
+          document.getElementById('meet-results-message').textContent =
+            score === questions.length
+              ? 'Fantastic work! You are ready to listen for the pod calls.'
+              : 'Nice exploring! Now use what you learned as you listen for the pod calls.'
+        }
+
+        renderMeetQuestion()
 
         document
           .getElementById('kiosk-print-help')
@@ -4784,13 +6031,13 @@
         const kioskResetDialog = document.getElementById('kiosk-reset-dialog')
         const kioskIdleDialog = document.getElementById('kiosk-idle-dialog')
         const kioskCountdown = document.getElementById('kiosk-countdown')
-        const kioskFullscreen = document.getElementById('kiosk-fullscreen')
         const kioskIdle = {
           active: false,
           warningTimer: 0,
           resetTimer: 0,
           countdownTimer: 0,
         }
+        const kioskIdleResetDelay = 30000
 
         const clearKioskTimers = () => {
           window.clearTimeout(kioskIdle.warningTimer)
@@ -4798,18 +6045,73 @@
           window.clearInterval(kioskIdle.countdownTimer)
         }
 
-        const resetKioskSession = () => window.location.reload()
+        const showKioskWelcome = () => {
+          clearKioskTimers()
+          kioskIdle.active = false
+          if (kioskIdleDialog.open) kioskIdleDialog.close()
+          kioskCountdown.textContent = String(kioskIdleResetDelay / 1000)
+          kioskPageContent.forEach((element) =>
+            element.setAttribute('inert', '')
+          )
+          kioskStartScreen.hidden = false
+          requestAnimationFrame(() =>
+            document
+              .getElementById('kiosk-begin')
+              .focus({ preventScroll: true })
+          )
+        }
+
+        const resetKioskSession = () => {
+          kioskResetDialog.close()
+          pauseKioskMedia()
+          Object.assign(state, {
+            mode: 'explorer',
+            answer: '',
+            quizIndex: 0,
+            score: 0,
+            answered: false,
+            quizComplete: false,
+            quizAnswers: [],
+            meetIndex: 0,
+            meetAnswer: '',
+            meetAnswered: false,
+            meetAnswers: [],
+            meetQuestions: [],
+            sessionQuestions: [],
+            pod: 'J Pod',
+            podStamps: new Set(),
+            action: 'help keep the ocean quieter and learn Be Whale Wise rules',
+            actionSelected: false,
+          })
+          Object.assign(kioskFlow, {
+            screenIndex: 0,
+            podIndex: 0,
+            actionIndex: 0,
+            review: false,
+          })
+          renderMeetQuestion()
+          renderQuestion()
+          window.scrollTo(0, 0)
+          showKioskWelcome()
+        }
 
         const showKioskIdleWarning = () => {
           if (!kioskIdle.active || kioskIdleDialog.open) return
-          let seconds = 30
-          kioskCountdown.textContent = String(seconds)
+          const resetAt = Date.now() + kioskIdleResetDelay
+          const updateCountdown = () => {
+            const seconds = Math.max(
+              0,
+              Math.ceil((resetAt - Date.now()) / 1000)
+            )
+            kioskCountdown.textContent = String(seconds)
+          }
+          updateCountdown()
           kioskIdleDialog.showModal()
-          kioskIdle.countdownTimer = window.setInterval(() => {
-            seconds -= 1
-            kioskCountdown.textContent = String(Math.max(0, seconds))
-          }, 1000)
-          kioskIdle.resetTimer = window.setTimeout(resetKioskSession, 30000)
+          kioskIdle.countdownTimer = window.setInterval(updateCountdown, 1000)
+          kioskIdle.resetTimer = window.setTimeout(
+            resetKioskSession,
+            kioskIdleResetDelay
+          )
         }
 
         const restartKioskIdleTimer = () => {
@@ -4853,23 +6155,6 @@
             kioskIdleDialog.close()
             restartKioskIdleTimer()
           })
-
-        kioskFullscreen.addEventListener('click', async () => {
-          try {
-            if (document.fullscreenElement) {
-              await document.exitFullscreen()
-            } else {
-              await document.documentElement.requestFullscreen()
-            }
-          } catch {
-            showToast('Full screen is not available on this device.')
-          }
-        })
-        document.addEventListener('fullscreenchange', () => {
-          kioskFullscreen.textContent = document.fullscreenElement
-            ? 'Exit full screen'
-            : 'Full screen'
-        })
 
         document.addEventListener(
           'click',
@@ -4979,6 +6264,7 @@
             state.answer = ''
             state.answered = false
             state.quizComplete = false
+            state.quizAnswers = []
             selectOne('.mode-card', button)
             const missionShell = document.querySelector('.mission-shell')
             missionShell.classList.toggle(
@@ -5013,24 +6299,76 @@
         const audioLab = document.getElementById('audio-lab')
         const audio = document.getElementById('mystery-audio')
         const audioSource = document.getElementById('mystery-audio-source')
+        const audioPlayButton = document.getElementById(
+          'mystery-play-button'
+        )
         const listenAgainButton = document.getElementById('listen-again-button')
         const missionShell = document.querySelector('.mission-shell')
         const clipLabel = document.getElementById('clip-label')
         const clipNote = document.getElementById('clip-note')
         const spectrogramImage = document.getElementById('spectrogram-image')
+        const spectrogramFigure = spectrogramImage.closest('figure')
         const spectrogramCaption = document.getElementById(
           'spectrogram-caption'
         )
         const questionTitle = document.getElementById('question-title')
+        const explorerGuide = document.getElementById('explorer-guide')
+
+        const updateExplorerGuide = (activeStep) => {
+          Array.from(explorerGuide.children).forEach((step, index) => {
+            step.classList.toggle('active-step', index === activeStep)
+            step.classList.toggle('completed-step', index < activeStep)
+          })
+        }
+
+        const evaluateAnswer = () => {
+          if (!state.answer || state.answered) return
+          const questions = getQuestions()
+          const question = questions[state.quizIndex]
+          state.answered = true
+          updateExplorerGuide(2)
+          state.quizAnswers[state.quizIndex] = state.answer
+          state.score = questions.reduce(
+            (score, quizQuestion, index) =>
+              score +
+              Number(state.quizAnswers[index] === quizQuestion.correct),
+            0
+          )
+          answers.querySelectorAll('.answer').forEach((button) => {
+            button.classList.remove('selected')
+            button.setAttribute('aria-pressed', 'false')
+            button.disabled = true
+            if (button.dataset.answer === question.correct)
+              button.classList.add('correct')
+          })
+          document.getElementById('reveal-title').textContent =
+            state.answer === question.correct
+              ? `✓ Great listening! ${question.answerTitle}`
+              : `Keep investigating! ${question.answerTitle}`
+          document.getElementById('reveal-copy').textContent =
+            question.explanation
+          const advanced = document.getElementById('reveal-advanced')
+          advanced.textContent = question.advanced
+          advanced.hidden = state.mode !== 'scientist'
+          reveal.classList.add('show')
+          reveal.classList.add(
+            state.answer === question.correct ? 'success' : 'learning'
+          )
+          nextQuestionButton.hidden = true
+          updateKioskNavigation()
+        }
 
         const renderQuestion = (moveFocus = false) => {
           const questions = getQuestions()
           const question = questions[state.quizIndex]
+          explorerGuide.hidden = state.mode !== 'explorer'
+          updateExplorerGuide(0)
           state.answer = ''
           state.answered = false
           missionShell.classList.remove('quiz-answer-stage')
           listenAgainButton.hidden = true
           audio.pause()
+          audioPlayButton.textContent = 'Play sound'
           audioSource.src = question.audioUrl
           clipLabel.textContent =
             state.mode === 'explorer'
@@ -5038,14 +6376,16 @@
               : question.clipLabel
           clipNote.textContent =
             state.mode === 'explorer'
-              ? 'Turn the volume down first. Press play, listen, and pick one answer. Evidence: expert-reviewed historical Orcasound recording from the Salish Sea.'
-              : 'Three-second classroom clip from a real Orcasound recording. Short calls use neutral padding and are never repeated. Nothing will autoplay.'
-          spectrogramImage.src = question.spectrogramUrl
-          spectrogramImage.alt = question.spectrogramAlt
-          spectrogramCaption.textContent = `Visual evidence · ${question.clipLabel
-            .split('·')
-            .at(-1)
-            .trim()} spectrogram`
+              ? 'Press play, listen, and pick one answer. This is a real Orcasound recording from the Salish Sea.'
+              : 'Continuous clip from a real Orcasound recording. Spoken introductions are excluded. Nothing is looped or repeated. Nothing will autoplay.'
+          const hasSpectrogram = Boolean(question.spectrogramUrl)
+          audioLab.classList.toggle('audio-only', !hasSpectrogram)
+          spectrogramFigure.hidden = !hasSpectrogram
+          if (hasSpectrogram) {
+            spectrogramImage.src = question.spectrogramUrl
+            spectrogramImage.alt = question.spectrogramAlt
+            spectrogramCaption.textContent = 'Visual evidence · Sound pattern'
+          }
           audio.load()
           document.getElementById('question-count').textContent = `${
             state.mode === 'scientist'
@@ -5056,7 +6396,13 @@
           }`
           const challengeLabels =
             state.mode === 'explorer'
-              ? ['Let’s begin', 'Great listening', 'Last one']
+              ? [
+                  'Let’s begin',
+                  'Keep listening',
+                  'Great work',
+                  'Almost there',
+                  'Last one',
+                ]
               : [
                   'Warm-up',
                   'Explore',
@@ -5105,19 +6451,20 @@
               })
               button.classList.add('selected')
               button.setAttribute('aria-pressed', 'true')
-              revealButton.disabled = false
+              evaluateAnswer()
             })
             answers.appendChild(button)
           })
           reveal.classList.remove('show')
           reveal.classList.remove('success', 'learning', 'complete')
-          revealButton.hidden = false
+          revealButton.hidden = true
           revealButton.disabled = true
           nextQuestionButton.hidden = true
           nextQuestionButton.textContent =
             state.quizIndex === questions.length - 1
               ? 'See my score'
               : 'Next question'
+          updateKioskNavigation()
           if (moveFocus) questionTitle.focus({ preventScroll: true })
         }
 
@@ -5134,45 +6481,28 @@
             .focus({ preventScroll: true })
         }
 
-        audio.addEventListener('ended', showMobileScientistAnswers)
+        audioPlayButton.addEventListener('click', () => {
+          audio.currentTime = 0
+          audio.play().catch(() =>
+            showToast('This sound could not be played. Ask an admin for help.')
+          )
+        })
+        audio.addEventListener('play', () => {
+          audioPlayButton.textContent = 'Playing…'
+          updateExplorerGuide(1)
+        })
+        audio.addEventListener('ended', () => {
+          audioPlayButton.textContent = 'Replay sound'
+          showMobileScientistAnswers()
+        })
         listenAgainButton.addEventListener('click', () => {
           missionShell.classList.remove('quiz-answer-stage')
           listenAgainButton.hidden = true
           audio.currentTime = 0
-          audio.focus({ preventScroll: true })
+          audioPlayButton.focus({ preventScroll: true })
         })
 
-        revealButton.addEventListener('click', () => {
-          if (!state.answer || state.answered) return
-          const questions = getQuestions()
-          const question = questions[state.quizIndex]
-          state.answered = true
-          if (state.answer === question.correct) state.score += 1
-          answers.querySelectorAll('.answer').forEach((button) => {
-            button.classList.remove('selected')
-            button.setAttribute('aria-pressed', 'false')
-            button.disabled = true
-            if (button.dataset.answer === question.correct)
-              button.classList.add('correct')
-            if (button.dataset.answer === 'unsure' && state.answer === 'unsure')
-              button.classList.add('neutral')
-          })
-          document.getElementById('reveal-title').textContent =
-            state.answer === question.correct
-              ? `✓ Great listening! ${question.answerTitle}`
-              : `Keep investigating! ${question.answerTitle}`
-          document.getElementById('reveal-copy').textContent =
-            question.explanation
-          const advanced = document.getElementById('reveal-advanced')
-          advanced.textContent = question.advanced
-          advanced.hidden = state.mode !== 'scientist'
-          reveal.classList.add('show')
-          reveal.classList.add(
-            state.answer === question.correct ? 'success' : 'learning'
-          )
-          revealButton.hidden = true
-          nextQuestionButton.hidden = false
-        })
+        revealButton.addEventListener('click', evaluateAnswer)
 
         document.getElementById('hint-button').addEventListener('click', () => {
           const questions = getQuestions()
@@ -5186,34 +6516,25 @@
             renderQuestion(true)
             return
           }
-          document.getElementById(
-            'reveal-title'
-          ).textContent = `Mission complete: ${state.score} out of ${questions.length}`
-          document.getElementById('reveal-copy').textContent =
-            state.score === questions.length
-              ? state.mode === 'explorer'
-                ? 'Great exploring! You listened to an orca, discovered a hydrophone, and learned how photos help identify orcas.'
-                : 'Excellent evidence work! You listened, checked uncertainty, and learned how people and technology work together.'
-              : state.mode === 'explorer'
-              ? 'Great try! Explorers learn by listening again and trying new answers.'
-              : 'Great investigation! Scientists keep learning by checking explanations and trying again.'
-          document.getElementById('reveal-advanced').hidden = true
           state.quizComplete = true
-          reveal.classList.add('show')
-          reveal.classList.remove('success', 'learning')
-          reveal.classList.add('complete')
-          reveal.dataset.stars = `${'★'.repeat(state.score)}${'☆'.repeat(
-            questions.length - state.score
-          )}`
-          reveal.setAttribute(
-            'aria-label',
-            `Mission complete: ${state.score} out of ${questions.length}, ${state.score} stars out of ${questions.length}`
-          )
-          nextQuestionButton.hidden = true
+          document.getElementById(
+            'results-score'
+          ).textContent = `You scored ${state.score} out of ${questions.length}`
+          document.getElementById('results-stars').textContent = `${'★'.repeat(
+            state.score
+          )}${'☆'.repeat(questions.length - state.score)}`
+          document.getElementById('results-message').textContent =
+            state.score === questions.length
+              ? 'Fantastic work! You found every answer. Keep listening and sharing what you learned.'
+              : `Thank you for trying! You found ${state.score} of ${questions.length} answers. Listening takes practice, so try again and see what new sounds you notice.`
           updateAdventureProgress()
-          updateKioskNavigation()
+          showKioskScreen(kioskScreenNames.indexOf('results'))
           showToast(`Quiz complete: ${state.score} of ${questions.length}.`)
         })
+
+        document
+          .getElementById('results-start-over')
+          .addEventListener('click', () => kioskResetDialog.showModal())
 
         renderQuestion()
 
@@ -5232,7 +6553,7 @@
               : `${state.podStamps.size} of 3 calls mapped`
           document.getElementById('certificate-pod').textContent =
             state.podStamps.size === 3
-              ? 'S03, S16, and S19 calls'
+              ? 'S01, S16, and S19 calls'
               : 'orca call repertoires'
           updateAdventureProgress()
         }
@@ -5242,12 +6563,23 @@
           const validPods = card.dataset.validPods.split('|')
           const call = callData[callId]
           const podAudio = card.querySelector('.mystery-pod-audio')
+          const podPlayButton = card.querySelector('.pod-play-button')
           const choices = [...card.querySelectorAll('.mystery-guess button')]
           const submit = card.querySelector('.submit-pod-guess')
           const feedback = card.querySelector('.mystery-feedback')
           let selectedGuess = ''
 
+          podPlayButton.addEventListener('click', () => {
+            podAudio.currentTime = 0
+            podAudio.play().catch(() =>
+              showToast(
+                'This sound could not be played. Ask an admin for help.'
+              )
+            )
+          })
+
           podAudio.addEventListener('play', () => {
+            podPlayButton.textContent = 'Playing…'
             if (state.podStamps.has(callId)) {
               choices.forEach((choice) => {
                 choice.disabled = true
@@ -5273,6 +6605,9 @@
               state.mode === 'explorer'
                 ? 'Pick one pod. Then check your answer.'
                 : 'Step 2: Choose a pod, then lock in your answer.'
+          })
+          podAudio.addEventListener('ended', () => {
+            podPlayButton.textContent = 'Replay sound'
           })
 
           choices.forEach((choice) => {
@@ -5405,7 +6740,7 @@
               return
             }
             document.getElementById('certificate-pod').textContent =
-              'S03, S16, and S19 calls'
+              'S01, S16, and S19 calls'
             document.getElementById(
               'certificate-action'
             ).textContent = `My ally action: ${state.action}.`
