@@ -11,17 +11,24 @@ import Head from 'next/head'
 import Image from 'next/image'
 
 import { AUDIO_BASE_URL } from '../../data/hydrophoneArchives'
+import { pushToDataLayer, trackLinkClick } from '../../utils/gtm'
 import Link from '../Link'
 import ArchiveAudio from './ArchiveAudio'
 
 // A paragraph is a list of plain strings and { text, href } links.
-const Paragraph = ({ parts }) => (
+const Paragraph = ({ parts, section }) => (
   <Typography variant="body1" paragraph>
     {parts.map((part, index) =>
       typeof part === 'string' ? (
         part
       ) : (
-        <Link key={index} href={part.href}>
+        <Link
+          key={index}
+          href={part.href}
+          onClick={() =>
+            trackLinkClick(part.href, { link_text: part.text, section })
+          }
+        >
           {part.text}
         </Link>
       )
@@ -72,11 +79,22 @@ export default function HydrophoneArchivePage({ id, archive }) {
         >
           The live stream from this hydrophone has ended; the recordings below
           still play. To listen live today, visit{' '}
-          <Link href="https://live.orcasound.net">live.orcasound.net</Link>.
+          <Link
+            href="https://live.orcasound.net"
+            onClick={() =>
+              trackLinkClick('https://live.orcasound.net', {
+                link_text: 'live.orcasound.net',
+                section,
+              })
+            }
+          >
+            live.orcasound.net
+          </Link>
+          .
         </Typography>
 
         {archive.paragraphs.map((parts, index) => (
-          <Paragraph key={index} parts={parts} />
+          <Paragraph key={index} parts={parts} section={section} />
         ))}
 
         <Box sx={{ clear: 'both' }} />
@@ -118,6 +136,12 @@ export default function HydrophoneArchivePage({ id, archive }) {
           disableGutters
           TransitionProps={{ unmountOnExit: true }}
           sx={{ mb: 4 }}
+          onChange={(_, expanded) =>
+            pushToDataLayer('archive_list_toggle', {
+              action: expanded ? 'expand' : 'collapse',
+              section,
+            })
+          }
         >
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
             <Typography variant="subtitle1" component="span">
@@ -157,7 +181,14 @@ export default function HydrophoneArchivePage({ id, archive }) {
         </Typography>
         {archive.otherLinks.map((link) => (
           <Typography key={link.href} variant="body1">
-            <Link href={link.href}>{link.text}</Link>
+            <Link
+              href={link.href}
+              onClick={() =>
+                trackLinkClick(link.href, { link_text: link.text, section })
+              }
+            >
+              {link.text}
+            </Link>
           </Typography>
         ))}
       </Container>

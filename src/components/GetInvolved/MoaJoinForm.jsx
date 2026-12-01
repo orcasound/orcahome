@@ -11,9 +11,9 @@ import {
 } from '@mui/material'
 import { useRef, useState } from 'react'
 
-import { pushToDataLayer } from '../../utils/gtm'
 import { submitMoaForm } from '../../utils/moa/submission/index.mjs'
 import { MOA_FIELD_LIMITS, validateJoin } from '../../utils/moa/validation.mjs'
+import { MOA_FORM, trackMoa } from './moaAnalytics'
 import { MoaSubmissionErrorAlert } from './MoaFormDialog'
 
 // Focus order for the first invalid field after a failed submit.
@@ -56,7 +56,14 @@ const MoaJoinForm = ({ values, onChange, onSubmitted, moa, onReadFullMoa }) => {
     setSummaryCount(Object.keys(nextErrors).length)
   }
 
+  // moa_form_start once, on the first field the visitor touches.
+  const [started, setStarted] = useState(false)
+
   const setField = (key, value) => {
+    if (!started) {
+      setStarted(true)
+      trackMoa('moa_form_start', MOA_FORM.join, { field: key })
+    }
     onChange(key, value)
     revalidate({ ...values, [key]: value })
   }
@@ -81,6 +88,10 @@ const MoaJoinForm = ({ values, onChange, onSubmitted, moa, onReadFullMoa }) => {
         website: websiteRef,
         agree: agreeRef,
       }
+      Object.keys(nextErrors).forEach((field) =>
+        trackMoa('moa_form_validation_error', MOA_FORM.join, { field })
+      )
+      trackMoa('moa_form_error', MOA_FORM.join, { reason: 'invalid_input' })
       refs[first]?.current?.focus()
       return
     }
@@ -98,18 +109,20 @@ const MoaJoinForm = ({ values, onChange, onSubmitted, moa, onReadFullMoa }) => {
         },
         submittedAt: new Date().toISOString(),
       })
-      pushToDataLayer('moa_form_submit', {
-        form: 'join',
-        handler: result.mode,
-        page: 'get_involved',
-      })
+      trackMoa('moa_form_submit', MOA_FORM.join, { handler: result.mode })
       if (result.ok) {
+        trackMoa('moa_form_success', MOA_FORM.join, { handler: result.mode })
         onSubmitted(result)
       } else {
+        trackMoa('moa_form_error', MOA_FORM.join, {
+          reason: 'save_failed',
+          handler: result.mode,
+        })
         console.error('[moa] submission failed', result.mode)
         setSubmitError(true)
       }
     } catch (err) {
+      trackMoa('moa_form_error', MOA_FORM.join, { reason: 'exception' })
       console.error('[moa] submission failed', err?.message)
       setSubmitError(true)
     } finally {
