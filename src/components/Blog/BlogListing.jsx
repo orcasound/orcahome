@@ -14,6 +14,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/router'
 import { useEffect, useMemo } from 'react'
 
+import { pushToDataLayer } from '../../utils/gtm'
 import { toSlug } from '../../utils/taxonomySlug'
 import ContentCard from '../Post/ContentCard'
 import { formatByline, HIDDEN_TAGS, MIN_TAG_COUNT } from './blogFormat'
@@ -164,7 +165,21 @@ export default function BlogListing({ posts, fixedTag = '' }) {
     )
   }
 
-  const clearFilters = () => router.push('/blog', undefined, { scroll: false })
+  const clearFilters = () => {
+    pushToDataLayer('blog_filter_clear', { page: 'blog' })
+    router.push('/blog', undefined, { scroll: false })
+  }
+
+  // Which filter changed. The value is sent for site taxonomy (topic, year,
+  // month); for author only 'selected' or 'all', never the person's name.
+  const trackFilter = (filter, value) => {
+    pushToDataLayer('blog_filter_change', {
+      filter,
+      value:
+        filter === 'author' ? (value ? 'selected' : 'all') : value || 'all',
+      page: 'blog',
+    })
+  }
 
   // Old links used /blog?tag=Name; send them to the tag's own page.
   const legacyTag =
@@ -217,7 +232,10 @@ export default function BlogListing({ posts, fixedTag = '' }) {
             size="small"
             label="Topic"
             value={tag}
-            onChange={(e) => setTag(e.target.value)}
+            onChange={(e) => {
+              trackFilter('topic', e.target.value)
+              setTag(e.target.value)
+            }}
             sx={{ minWidth: 200 }}
           >
             <MenuItem value="">All topics</MenuItem>
@@ -238,7 +256,10 @@ export default function BlogListing({ posts, fixedTag = '' }) {
             size="small"
             label="Author"
             value={author}
-            onChange={(e) => setQuery({ author: e.target.value })}
+            onChange={(e) => {
+              trackFilter('author', e.target.value)
+              setQuery({ author: e.target.value })
+            }}
             sx={{ minWidth: 200 }}
           >
             <MenuItem value="">All authors</MenuItem>
@@ -254,7 +275,10 @@ export default function BlogListing({ posts, fixedTag = '' }) {
             size="small"
             label="Year"
             value={year}
-            onChange={(e) => setQuery({ year: e.target.value })}
+            onChange={(e) => {
+              trackFilter('year', e.target.value)
+              setQuery({ year: e.target.value })
+            }}
             sx={{ minWidth: 120 }}
           >
             <MenuItem value="">All years</MenuItem>
@@ -270,7 +294,10 @@ export default function BlogListing({ posts, fixedTag = '' }) {
             size="small"
             label="Month"
             value={month}
-            onChange={(e) => setQuery({ month: e.target.value })}
+            onChange={(e) => {
+              trackFilter('month', e.target.value)
+              setQuery({ month: e.target.value })
+            }}
             sx={{ minWidth: 140 }}
           >
             <MenuItem value="">All months</MenuItem>
@@ -323,6 +350,12 @@ export default function BlogListing({ posts, fixedTag = '' }) {
                   title={post.title}
                   excerpt={post.excerpt}
                   chips={(post.tags || []).filter((t) => !HIDDEN_TAGS.has(t))}
+                  onClick={() =>
+                    pushToDataLayer('blog_card_click', {
+                      card_title: post.title,
+                      page: 'blog',
+                    })
+                  }
                 />
               ))}
             </Box>
@@ -345,6 +378,13 @@ export default function BlogListing({ posts, fixedTag = '' }) {
                       }}
                       scroll={false}
                       {...item}
+                      onClick={(e) => {
+                        pushToDataLayer('blog_pagination_click', {
+                          target: item.type === 'page' ? item.page : item.type,
+                          page: 'blog',
+                        })
+                        item.onClick?.(e)
+                      }}
                     />
                   )}
                 />

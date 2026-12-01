@@ -13,6 +13,7 @@ import Link from 'next/link'
 import { getClient } from '../../../sanity/client'
 import { AUTHOR_QUERY, AUTHOR_SLUGS_QUERY } from '../../../sanity/queries'
 import { getSiteChrome } from '../../../sanity/siteChrome'
+import { pushToDataLayer, trackLinkClick } from '../../../utils/gtm'
 
 const formatDate = (value) => {
   if (!value) return ''
@@ -44,6 +45,12 @@ export default function AuthorPage({ author }) {
           href="/blog"
           variant="body2"
           sx={{ display: 'inline-block', mb: 3 }}
+          onClick={() =>
+            trackLinkClick('/blog', {
+              link_text: 'Back to all posts',
+              section: 'author_back',
+            })
+          }
         >
           &larr; Back to all posts
         </MuiLink>
@@ -76,6 +83,12 @@ export default function AuthorPage({ author }) {
                 key={post.slug}
                 href={`/blog/${post.slug}`}
                 style={{ textDecoration: 'none' }}
+                onClick={() =>
+                  pushToDataLayer('blog_card_click', {
+                    card_title: post.title,
+                    page: 'blog_author',
+                  })
+                }
               >
                 <Card
                   sx={{

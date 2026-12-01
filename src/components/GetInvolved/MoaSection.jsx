@@ -3,6 +3,7 @@ import { PortableText } from '@portabletext/react'
 import { useRef, useState } from 'react'
 
 import { pushToDataLayer } from '../../utils/gtm'
+import { MOA_FORM, trackMoa } from './moaAnalytics'
 import MoaChangeRequestForm from './MoaChangeRequestForm'
 import MoaDisclosure from './MoaDisclosure'
 import MoaFormDialog from './MoaFormDialog'
@@ -64,6 +65,7 @@ const MoaSection = ({ content, moa }) => {
   const readFullMoa = () => {
     setOpen((prev) => new Set(prev).add(0))
     pendingFocusRef.current = 'moa-toggle-0'
+    trackMoa('moa_form_close', MOA_FORM.join, { method: 'read_full_moa' })
     setJoinOpen(false)
   }
 
@@ -264,6 +266,7 @@ const MoaSection = ({ content, moa }) => {
       </Button>
 
       <MoaFormDialog
+        form={MOA_FORM.join}
         open={joinOpen}
         onClose={() => setJoinOpen(false)}
         title="Apply to join the network"
@@ -275,7 +278,10 @@ const MoaSection = ({ content, moa }) => {
             <MoaSubmissionConfirmation
               result={joinResult}
               type="join"
-              onDone={() => setJoinOpen(false)}
+              onDone={() => {
+                trackMoa('moa_form_close', MOA_FORM.join, { method: 'done' })
+                setJoinOpen(false)
+              }}
             />
           ) : null
         }
@@ -295,6 +301,7 @@ const MoaSection = ({ content, moa }) => {
       </MoaFormDialog>
 
       <MoaFormDialog
+        form={MOA_FORM.change}
         open={changeOpen}
         onClose={() => setChangeOpen(false)}
         title="Request a change to your listing"
@@ -306,7 +313,10 @@ const MoaSection = ({ content, moa }) => {
             <MoaSubmissionConfirmation
               result={changeResult}
               type="change"
-              onDone={() => setChangeOpen(false)}
+              onDone={() => {
+                trackMoa('moa_form_close', MOA_FORM.change, { method: 'done' })
+                setChangeOpen(false)
+              }}
             />
           ) : null
         }
