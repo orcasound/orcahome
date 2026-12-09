@@ -36,6 +36,7 @@ export default function CallRow({
   onPlaybackPaused,
   onPlaybackTimeChange,
   onPlaybackError,
+  onSeek,
   onToggleMute,
   downloadPath,
 }) {
@@ -244,6 +245,7 @@ export default function CallRow({
                 onPlaybackTimeChange={onPlaybackTimeChange}
                 onFinish={onStop}
                 onError={onPlaybackError}
+                onSeek={onSeek}
               />
             </Box>
 

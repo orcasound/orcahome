@@ -14,7 +14,6 @@ import {
 } from '@mui/material'
 import { useRef, useState } from 'react'
 
-import { pushToDataLayer } from '../../utils/gtm'
 import { submitMoaForm } from '../../utils/moa/submission/index.mjs'
 import { MOA_CHANGE_TYPE_LABELS } from '../../utils/moa/submission/summary.mjs'
 import {
@@ -22,6 +21,7 @@ import {
   MOA_FIELD_LIMITS,
   validateChangeRequest,
 } from '../../utils/moa/validation.mjs'
+import { MOA_FORM, trackMoa } from './moaAnalytics'
 import { MoaSubmissionErrorAlert } from './MoaFormDialog'
 import { moaMenuFocusRing } from './moaStyles'
 
@@ -63,7 +63,14 @@ const MoaChangeRequestForm = ({ values, onChange, onSubmitted, moa }) => {
     setSummaryCount(Object.keys(nextErrors).length)
   }
 
+  // moa_form_start once, on the first field the visitor touches.
+  const [started, setStarted] = useState(false)
+
   const setField = (key, value) => {
+    if (!started) {
+      setStarted(true)
+      trackMoa('moa_form_start', MOA_FORM.change, { field: key })
+    }
     onChange(key, value)
     revalidate({ ...values, [key]: value })
   }
@@ -90,6 +97,10 @@ const MoaChangeRequestForm = ({ values, onChange, onSubmitted, moa }) => {
         changeType: changeTypeRef,
         details: detailsRef,
       }
+      Object.keys(nextErrors).forEach((field) =>
+        trackMoa('moa_form_validation_error', MOA_FORM.change, { field })
+      )
+      trackMoa('moa_form_error', MOA_FORM.change, { reason: 'invalid_input' })
       refs[first]?.current?.focus()
       return
     }
@@ -107,18 +118,20 @@ const MoaChangeRequestForm = ({ values, onChange, onSubmitted, moa }) => {
         },
         submittedAt: new Date().toISOString(),
       })
-      pushToDataLayer('moa_form_submit', {
-        form: 'change',
-        handler: result.mode,
-        page: 'get_involved',
-      })
+      trackMoa('moa_form_submit', MOA_FORM.change, { handler: result.mode })
       if (result.ok) {
+        trackMoa('moa_form_success', MOA_FORM.change, { handler: result.mode })
         onSubmitted(result)
       } else {
+        trackMoa('moa_form_error', MOA_FORM.change, {
+          reason: 'save_failed',
+          handler: result.mode,
+        })
         console.error('[moa] submission failed', result.mode)
         setSubmitError(true)
       }
     } catch (err) {
+      trackMoa('moa_form_error', MOA_FORM.change, { reason: 'exception' })
       console.error('[moa] submission failed', err?.message)
       setSubmitError(true)
     } finally {
