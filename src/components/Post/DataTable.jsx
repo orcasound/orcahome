@@ -8,6 +8,8 @@ import {
   TableRow,
 } from '@mui/material'
 
+import { trackLinkClick } from '../../utils/gtm'
+
 // A cell that is only a web address becomes a link (the migrated WordPress
 // tables use bare URLs as link text).
 const isUrl = (text) => /^https?:\/\/\S+$/.test(text)
@@ -25,7 +27,14 @@ const Cell = ({ text, header }) => (
     }}
   >
     {isUrl(text) ? (
-      <MuiLink href={text} target="_blank" rel="noopener noreferrer">
+      <MuiLink
+        href={text}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={() =>
+          trackLinkClick(text, { link_text: text, section: 'data_table' })
+        }
+      >
         {text}
       </MuiLink>
     ) : (

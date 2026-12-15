@@ -1,5 +1,7 @@
 import { Chip, Link as MuiLink, Stack, Typography } from '@mui/material'
 
+import { trackLinkClick } from '../../utils/gtm'
+
 // Top of a blog post or project page: back link, title, date and byline, and
 // chips (tags or categories). Authors link to their blog archive. When
 // `chipHref` is given, each chip links to the page it returns (e.g. the blog
@@ -21,6 +23,12 @@ const PostHeader = ({
         href={backHref}
         variant="body2"
         sx={{ display: 'inline-block', mb: 3 }}
+        onClick={() =>
+          trackLinkClick(backHref, {
+            link_text: backLabel,
+            section: 'post_header_back',
+          })
+        }
       >
         &larr; {backLabel}
       </MuiLink>
@@ -37,7 +45,16 @@ const PostHeader = ({
             <span key={a.slug || a.name}>
               {i > 0 && (i === people.length - 1 ? ' & ' : ', ')}
               {a.slug ? (
-                <MuiLink href={`/blog/author/${a.slug}`}>{a.name}</MuiLink>
+                <MuiLink
+                  href={`/blog/author/${a.slug}`}
+                  onClick={() =>
+                    trackLinkClick(`/blog/author/${a.slug}`, {
+                      section: 'post_header_author',
+                    })
+                  }
+                >
+                  {a.name}
+                </MuiLink>
               ) : (
                 a.name
               )}
@@ -62,6 +79,12 @@ const PostHeader = ({
                 size="small"
                 component="a"
                 href={chipHref(chip)}
+                onClick={() =>
+                  trackLinkClick(chipHref(chip), {
+                    link_text: chip,
+                    section: 'post_header_chip',
+                  })
+                }
                 clickable
               />
             ) : (

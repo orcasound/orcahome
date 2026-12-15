@@ -1,14 +1,21 @@
 import { Box, Button, Link, TextField, Typography } from '@mui/material'
 import { useEffect, useRef, useState } from 'react'
 
+import { trackLinkClick } from '../../utils/gtm'
+import { MOA_FORM, trackMoa } from './moaAnalytics'
+
 // Post-submit view. Always shows the copyable summary, because a mailto link
 // cannot tell whether an email app actually opened.
 const MoaSubmissionConfirmation = ({ result, type, onDone }) => {
   const headingRef = useRef(null)
   const [copyStatus, setCopyStatus] = useState('')
+  const form = MOA_FORM[type] || type
 
   useEffect(() => {
     headingRef.current?.focus()
+    trackMoa('moa_confirmation_view', form, { handler: result.mode })
+    // Once per confirmation shown.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const handleCopy = async () => {
@@ -16,7 +23,9 @@ const MoaSubmissionConfirmation = ({ result, type, onDone }) => {
       if (!navigator.clipboard?.writeText) throw new Error('unavailable')
       await navigator.clipboard.writeText(result.summary)
       setCopyStatus('Copied.')
+      trackMoa('moa_details_copy', form, { result: 'copied' })
     } catch {
+      trackMoa('moa_details_copy', form, { result: 'failed' })
       setCopyStatus("Copy didn't work. Select the text above and copy it.")
     }
   }
@@ -26,6 +35,13 @@ const MoaSubmissionConfirmation = ({ result, type, onDone }) => {
     <Link
       href={`mailto:${result.recipient}`}
       sx={{ textDecoration: 'underline', color: '#1B2B7B' }}
+      onClick={() =>
+        trackLinkClick(`mailto:${result.recipient}`, {
+          link_text: result.recipient,
+          section: 'moa_confirmation',
+          form,
+        })
+      }
     >
       {result.recipient}
     </Link>

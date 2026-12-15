@@ -1,6 +1,7 @@
 import { Box, Container, Typography } from '@mui/material'
 
 import { KIOSK_HEADLINE, KIOSK_INTRO, KIOSK_QUERY } from '../../data/saKiosk'
+import { trackLinkClick } from '../../utils/gtm'
 import Link from '../Link'
 import KioskMap from './KioskMap'
 
@@ -19,7 +20,18 @@ export default function KioskFrame({ activeLocation, children }) {
         This is the listening kiosk Orcasound ran at the Seattle Aquarium, kept
         here as an archive. Its live streams have ended, but the recordings
         still play. To listen live today, visit{' '}
-        <Link href="https://live.orcasound.net">live.orcasound.net</Link>.
+        <Link
+          href="https://live.orcasound.net"
+          onClick={() =>
+            trackLinkClick('https://live.orcasound.net', {
+              link_text: 'live.orcasound.net',
+              section: 'sakiosk',
+            })
+          }
+        >
+          live.orcasound.net
+        </Link>
+        .
       </Typography>
 
       <Typography variant="body1" paragraph sx={{ mb: 1 }}>

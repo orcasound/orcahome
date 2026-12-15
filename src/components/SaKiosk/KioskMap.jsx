@@ -3,6 +3,7 @@ import Image from 'next/image'
 import NextLink from 'next/link'
 
 import { IMAGE_BASE_PATH, KIOSK_LOCATIONS } from '../../data/saKiosk'
+import { pushToDataLayer } from '../../utils/gtm'
 
 // The bottom of every kiosk screen: the map of the five listening sites, with
 // one button per site in a row under it, as on the old kiosk page. The
@@ -41,6 +42,13 @@ export default function KioskMap({ activeLocation }) {
             key={location.id}
             component={NextLink}
             href={`/sakiosk/node/${location.id}`}
+            onClick={() =>
+              pushToDataLayer('kiosk_location_click', {
+                location: location.id,
+                control: 'map_dot',
+                section: 'sakiosk',
+              })
+            }
             title={location.label}
             aria-hidden="true"
             tabIndex={-1}
@@ -84,6 +92,13 @@ export default function KioskMap({ activeLocation }) {
               key={location.id}
               component={NextLink}
               href={`/sakiosk/node/${location.id}`}
+              onClick={() =>
+                pushToDataLayer('kiosk_location_click', {
+                  location: location.id,
+                  control: 'button',
+                  section: 'sakiosk',
+                })
+              }
               variant="outlined"
               size="small"
               sx={{ textTransform: 'none' }}

@@ -8,6 +8,9 @@ export default function useCatalogPlayer() {
   const [playbackTime, setPlaybackTime] = useState(0)
   const [isMuted, setIsMuted] = useState(false)
   const waveSurferRef = useRef(null)
+  // WaveSurfer can emit 'play' twice for one start (on ready and from the
+  // shouldPlay effect); send audio_play once per start. Reset on pause/stop.
+  const playReportedRef = useRef(false)
 
   const handlePlayPause = useCallback(
     (call) => {
@@ -15,6 +18,10 @@ export default function useCatalogPlayer() {
 
       if (activeCallId === call.id) {
         if (isPlaying) {
+          pushToDataLayer('audio_pause', {
+            call_name: call.id,
+            section: 'call_catalog',
+          })
           waveSurferRef.current?.pause()
           setIsPlaying(false)
         } else {
@@ -28,6 +35,7 @@ export default function useCatalogPlayer() {
 
       waveSurferRef.current?.stop()
       waveSurferRef.current = null
+      playReportedRef.current = false
       setActiveCallId(call.id)
       setIsPlaying(true)
       setPlaybackTime(0)
@@ -36,6 +44,7 @@ export default function useCatalogPlayer() {
   )
 
   const handleStop = useCallback(() => {
+    playReportedRef.current = false
     waveSurferRef.current?.stop()
     waveSurferRef.current = null
     setActiveCallId(null)
@@ -44,12 +53,16 @@ export default function useCatalogPlayer() {
   }, [])
 
   const handleToggleMute = useCallback(() => {
+    pushToDataLayer('audio_mute_toggle', {
+      action: isMuted ? 'unmute' : 'mute',
+      section: 'call_catalog',
+    })
     setIsMuted((currentMuted) => {
       const nextMuted = !currentMuted
       waveSurferRef.current?.setMuted(nextMuted)
       return nextMuted
     })
-  }, [])
+  }, [isMuted])
 
   const registerWaveSurfer = (call, waveSurfer) => {
     if (activeCallId === call.id) {
@@ -61,6 +74,8 @@ export default function useCatalogPlayer() {
   const reportPlaybackStarted = (call) => {
     if (activeCallId !== call.id) return
     setIsPlaying(true)
+    if (playReportedRef.current) return
+    playReportedRef.current = true
     pushToDataLayer('audio_play', {
       call_name: call.id,
       section: 'call_catalog',
@@ -68,11 +83,22 @@ export default function useCatalogPlayer() {
   }
 
   const reportPlaybackPaused = (call) => {
-    if (activeCallId === call.id) setIsPlaying(false)
+    if (activeCallId !== call.id) return
+    playReportedRef.current = false
+    setIsPlaying(false)
   }
 
   const reportPlaybackTime = (call, time) => {
     if (activeCallId === call.id) setPlaybackTime(time)
+  }
+
+  const reportSeek = (call, method) => {
+    if (activeCallId !== call.id) return
+    pushToDataLayer('audio_seek', {
+      call_name: call.id,
+      method,
+      section: 'call_catalog',
+    })
   }
 
   const reportPlaybackError = (call) => {
@@ -99,5 +125,6 @@ export default function useCatalogPlayer() {
     reportPlaybackPaused,
     reportPlaybackTime,
     reportPlaybackError,
+    reportSeek,
   }
 }

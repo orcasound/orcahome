@@ -1,6 +1,7 @@
 import { Box, Divider, Pagination } from '@mui/material'
 import { useCallback, useMemo, useState } from 'react'
 
+import { pushToDataLayer } from '../../utils/gtm'
 import CallRow from './CallRow'
 import { CALLS } from './callsData'
 import { POD_KEY } from './constants'
@@ -22,12 +23,18 @@ export default function CatalogCallList({ activePod }) {
     reportPlaybackPaused,
     reportPlaybackTime,
     reportPlaybackError,
+    reportSeek,
   } = useCatalogPlayer()
   const [expandedId, setExpandedId] = useState(null)
   const [page, setPage] = useState(1)
 
   const handleToggle = useCallback(
     (callId) => {
+      pushToDataLayer('call_row_toggle', {
+        call_name: callId,
+        action: expandedId === callId ? 'collapse' : 'expand',
+        section: 'call_catalog',
+      })
       if (expandedId === callId) {
         if (activeCallId === callId) handleStop()
         setExpandedId(null)
@@ -73,6 +80,7 @@ export default function CatalogCallList({ activePod }) {
           onPlaybackPaused={() => reportPlaybackPaused(call)}
           onPlaybackTimeChange={(time) => reportPlaybackTime(call, time)}
           onPlaybackError={() => reportPlaybackError(call)}
+          onSeek={(method) => reportSeek(call, method)}
           onToggleMute={handleToggleMute}
           downloadPath={call.audio}
         />
@@ -83,6 +91,10 @@ export default function CatalogCallList({ activePod }) {
             count={pageCount}
             page={page}
             onChange={(_, value) => {
+              pushToDataLayer('catalog_pagination_click', {
+                target: value,
+                section: 'call_catalog',
+              })
               handleStop()
               setPage(value)
               setExpandedId(null)

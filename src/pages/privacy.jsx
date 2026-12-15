@@ -2,6 +2,7 @@ import { Box, Container, Link as MuiLink, Typography } from '@mui/material'
 import Head from 'next/head'
 
 import { getSiteChrome } from '../sanity/siteChrome'
+import { trackLinkClick } from '../utils/gtm'
 
 const Section = ({ title, children }) => (
   <Box component="section" sx={{ mt: 5 }}>
@@ -36,7 +37,15 @@ export default function PrivacyPolicy() {
 
         <Paragraph>
           Effective date: 2026-08-14. Responsible party: Orcasound Product,{' '}
-          <MuiLink href="mailto:product@orcasound.tech">
+          <MuiLink
+            href="mailto:product@orcasound.tech"
+            onClick={() =>
+              trackLinkClick('mailto:product@orcasound.tech', {
+                link_text: 'product@orcasound.tech',
+                page: 'privacy',
+              })
+            }
+          >
             product@orcasound.tech
           </MuiLink>
           . This policy applies wherever you are in the world.
@@ -121,7 +130,15 @@ export default function PrivacyPolicy() {
             Your information in Resend will not be deleted unless Orcasound
             Product dissolves or you withdraw from the mailing list. Withdraw at
             any time by contacting{' '}
-            <MuiLink href="mailto:product@orcasound.tech">
+            <MuiLink
+              href="mailto:product@orcasound.tech"
+              onClick={() =>
+                trackLinkClick('mailto:product@orcasound.tech', {
+                  link_text: 'product@orcasound.tech',
+                  page: 'privacy',
+                })
+              }
+            >
               product@orcasound.tech
             </MuiLink>
             .
@@ -144,7 +161,15 @@ export default function PrivacyPolicy() {
         <Section title="Your rights">
           <Paragraph>
             Wherever you live, you can email{' '}
-            <MuiLink href="mailto:product@orcasound.tech">
+            <MuiLink
+              href="mailto:product@orcasound.tech"
+              onClick={() =>
+                trackLinkClick('mailto:product@orcasound.tech', {
+                  link_text: 'product@orcasound.tech',
+                  page: 'privacy',
+                })
+              }
+            >
               product@orcasound.tech
             </MuiLink>{' '}
             to:
@@ -246,7 +271,15 @@ export default function PrivacyPolicy() {
         <Section title="Contact">
           <Paragraph>
             Orcasound Product,{' '}
-            <MuiLink href="mailto:product@orcasound.tech">
+            <MuiLink
+              href="mailto:product@orcasound.tech"
+              onClick={() =>
+                trackLinkClick('mailto:product@orcasound.tech', {
+                  link_text: 'product@orcasound.tech',
+                  page: 'privacy',
+                })
+              }
+            >
               product@orcasound.tech
             </MuiLink>
             . We are a small team and currently handle all privacy inquiries

@@ -2,7 +2,7 @@ import { Box, Link as MuiLink, Typography } from '@mui/material'
 import { PortableText } from '@portabletext/react'
 import Image from 'next/image'
 
-import { pushToDataLayer } from '../../utils/gtm'
+import { pushToDataLayer, trackLinkClick } from '../../utils/gtm'
 import DataTable from './DataTable'
 
 // Portable Text body renderer for migrated WordPress content, shared by blog
@@ -492,6 +492,12 @@ const portableComponents = {
           href={href}
           target={external ? '_blank' : undefined}
           rel={external ? 'noopener noreferrer' : undefined}
+          onClick={(e) =>
+            trackLinkClick(href, {
+              link_text: e.currentTarget.textContent,
+              section: 'post_body',
+            })
+          }
         >
           {children}
         </MuiLink>

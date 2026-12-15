@@ -10,8 +10,11 @@ import {
   useMediaQuery,
 } from '@mui/material'
 import { useTheme } from '@mui/material/styles'
+import { useEffect } from 'react'
 
+import { trackLinkClick } from '../../utils/gtm'
 import { resolveMoaRecipient } from '../../utils/moa/submission/mailtoHandler.mjs'
+import { trackMoa } from './moaAnalytics'
 import { moaFocusRing, moaFormContrast } from './moaStyles'
 
 // Shown in either form when the submission handler throws or returns
@@ -25,6 +28,12 @@ export const MoaSubmissionErrorAlert = () => {
       <Link
         href={`mailto:${recipient}`}
         sx={{ textDecoration: 'underline', color: '#1B2B7B' }}
+        onClick={() =>
+          trackLinkClick(`mailto:${recipient}`, {
+            link_text: recipient,
+            section: 'moa_error_alert',
+          })
+        }
       >
         {recipient}
       </Link>
@@ -36,6 +45,7 @@ export const MoaSubmissionErrorAlert = () => {
 // Shared modal shell for the MOA join and change-request forms. MUI Dialog
 // provides the focus trap, Escape to close, aria-modal, and focus return.
 const MoaFormDialog = ({
+  form,
   open,
   onClose,
   title,
@@ -48,10 +58,22 @@ const MoaFormDialog = ({
   const theme = useTheme()
   const fullScreen = useMediaQuery(theme.breakpoints.down('sm'))
 
+  useEffect(() => {
+    if (open) trackMoa('moa_form_open', form)
+  }, [open, form])
+
+  // `method` says how the visitor closed it: button, escape or backdrop.
+  const close = (method) => {
+    trackMoa('moa_form_close', form, { method })
+    onClose()
+  }
+
   return (
     <Dialog
       open={open}
-      onClose={onClose}
+      onClose={(_, reason) =>
+        close(reason === 'escapeKeyDown' ? 'escape' : 'backdrop')
+      }
       aria-labelledby={titleId}
       fullScreen={fullScreen}
       maxWidth="sm"
@@ -100,7 +122,11 @@ const MoaFormDialog = ({
         >
           {title}
         </Typography>
-        <IconButton aria-label="Close" onClick={onClose} sx={{ mt: -0.5 }}>
+        <IconButton
+          aria-label="Close"
+          onClick={() => close('button')}
+          sx={{ mt: -0.5 }}
+        >
           <CloseIcon />
         </IconButton>
       </Box>

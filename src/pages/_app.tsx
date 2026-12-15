@@ -10,6 +10,7 @@ import Script from 'next/script'
 import Layout from '../components/Layout'
 import theme from '../styles/theme'
 import createEmotionCache from '../utils/createEmotionCache'
+import useScrollDepth from '../utils/useScrollDepth'
 
 // Client-side cache, shared for the whole session of the user in the browser
 // https://github.com/mui-org/material-ui/blob/master/examples/nextjs-with-typescript/pages/_app.tsx
@@ -21,6 +22,7 @@ interface MyAppProps extends AppProps {
 
 export default function MyApp(props: MyAppProps) {
   const { Component, emotionCache = clientSideEmotionCache, pageProps } = props
+  useScrollDepth()
   return (
     <CacheProvider value={emotionCache}>
       <Head>

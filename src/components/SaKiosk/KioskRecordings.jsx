@@ -6,6 +6,7 @@ import {
   IMAGE_BASE_PATH,
   KIOSK_SOUNDS,
 } from '../../data/saKiosk'
+import { pushToDataLayer, trackLinkClick } from '../../utils/gtm'
 import Link from '../Link'
 
 // "RECORDINGS from this location": one picture per recording of a site, then
@@ -46,6 +47,12 @@ export default function KioskRecordings({ locationId, activeSound }) {
             <Box component="li" key={id}>
               <Link
                 href={`/sakiosk/sounds/${id}`}
+                onClick={() =>
+                  pushToDataLayer('kiosk_recording_click', {
+                    recording: id,
+                    section: 'sakiosk',
+                  })
+                }
                 aria-current={isActive ? 'page' : undefined}
                 sx={{
                   display: 'inline-block',
@@ -67,9 +74,29 @@ export default function KioskRecordings({ locationId, activeSound }) {
       </Box>
 
       <Typography variant="body1">
-        <Link href={`/sakiosk/sounds/${location.more}`}>More recordings</Link>
+        <Link
+          href={`/sakiosk/sounds/${location.more}`}
+          onClick={() =>
+            trackLinkClick(`/sakiosk/sounds/${location.more}`, {
+              link_text: 'More recordings',
+              section: 'sakiosk',
+            })
+          }
+        >
+          More recordings
+        </Link>
         {' | '}
-        <Link href="/sakiosk">Start over</Link>
+        <Link
+          href="/sakiosk"
+          onClick={() =>
+            trackLinkClick('/sakiosk', {
+              link_text: 'Start over',
+              section: 'sakiosk',
+            })
+          }
+        >
+          Start over
+        </Link>
       </Typography>
     </Box>
   )

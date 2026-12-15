@@ -12,6 +12,7 @@ export default function WaveformPlayer({
   onPlaybackTimeChange,
   onFinish,
   onError,
+  onSeek,
 }) {
   const containerRef = useRef(null)
   const waveSurferRef = useRef(null)
@@ -24,6 +25,7 @@ export default function WaveformPlayer({
     onPlaybackTimeChange,
     onFinish,
     onError,
+    onSeek,
   })
   const [isReady, setIsReady] = useState(false)
   const [hasError, setHasError] = useState(false)
@@ -44,9 +46,11 @@ export default function WaveformPlayer({
       onPlaybackTimeChange,
       onFinish,
       onError,
+      onSeek,
     }
   }, [
     onError,
+    onSeek,
     onFinish,
     onPlaybackPaused,
     onPlaybackStarted,
@@ -110,6 +114,13 @@ export default function WaveformPlayer({
           waveSurfer.on('seeking', (currentTime) => {
             if (!isCancelled)
               callbacksRef.current.onPlaybackTimeChange(currentTime)
+          }),
+          // A seek by the visitor: one click, or the end of a drag.
+          waveSurfer.on('click', () => {
+            if (!isCancelled) callbacksRef.current.onSeek?.('click')
+          }),
+          waveSurfer.on('dragend', () => {
+            if (!isCancelled) callbacksRef.current.onSeek?.('drag')
           }),
           waveSurfer.on('error', () => {
             if (isCancelled) return

@@ -1,5 +1,6 @@
 import { Box, Button } from '@mui/material'
 
+import { pushToDataLayer } from '../../utils/gtm'
 import { POD_FILTERS } from './constants'
 
 export default function PodFilter({ activePod, onSelect }) {
@@ -18,7 +19,13 @@ export default function PodFilter({ activePod, onSelect }) {
       {POD_FILTERS.map((filter) => (
         <Button
           key={filter}
-          onClick={() => onSelect(filter)}
+          onClick={() => {
+            pushToDataLayer('pod_filter_change', {
+              filter,
+              section: 'call_catalog',
+            })
+            onSelect(filter)
+          }}
           aria-pressed={activePod === filter}
           sx={{
             fontFamily: 'Montserrat',
