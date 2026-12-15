@@ -18,13 +18,12 @@ export default function ResearchOptInConfirmation() {
       <Container maxWidth="sm" sx={{ py: 10 }}>
         <Box textAlign="center">
           <Typography variant="h3" component="h1" gutterBottom>
-            Thanks for joining
+            Thank you
           </Typography>
 
           <Typography variant="body1" sx={{ mb: 4 }}>
-            Your Orcasound research panel opt-in has been received. We may
-            contact you occasionally with invitations to participate in
-            Orcasound research opportunities.
+            You&apos;re on the Orcasound research panel. We&apos;ll email you
+            when there is a study that fits.
           </Typography>
 
           <Button href="/" variant="contained">
