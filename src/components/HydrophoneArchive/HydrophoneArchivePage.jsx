@@ -11,6 +11,7 @@ import Head from 'next/head'
 import Image from 'next/image'
 
 import { AUDIO_BASE_URL } from '../../data/hydrophoneArchives'
+import { assetUrl } from '../../utils/assetUrl.mjs'
 import { pushToDataLayer, trackLinkClick } from '../../utils/gtm'
 import Link from '../Link'
 import ArchiveAudio from './ArchiveAudio'
@@ -122,7 +123,7 @@ export default function HydrophoneArchivePage({ id, archive }) {
                     {highlight.description}
                   </Typography>
                   <ArchiveAudio
-                    src={`${AUDIO_BASE_URL}${highlight.file}`}
+                    src={assetUrl(AUDIO_BASE_URL, highlight.file)}
                     label={highlight.file.split('/').pop()}
                     section={section}
                   />
@@ -166,7 +167,10 @@ export default function HydrophoneArchivePage({ id, archive }) {
                     </Box>
                   </Typography>
                   <ArchiveAudio
-                    src={`${AUDIO_BASE_URL}${archive.folder}/${recording.file}`}
+                    src={assetUrl(
+                      AUDIO_BASE_URL,
+                      `${archive.folder}/${recording.file}`
+                    )}
                     label={recording.file}
                     section={section}
                   />

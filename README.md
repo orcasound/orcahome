@@ -45,6 +45,8 @@ docs/           Static status dashboards (dev-status.html, ux-status.html)
 public/         Static assets (audio, images)
 ```
 
+Adding audio or images? Follow [docs/asset-management.md](docs/asset-management.md) for where files go, how to name them, and how to build their URLs.
+
 ## Routes
 
 | Route                     | Source                                    | Notes                                                        |

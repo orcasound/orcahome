@@ -6,6 +6,9 @@
 // audio files to S3, change AUDIO_BASE_URL and nothing else.
 export const AUDIO_BASE_URL = 'https://www.orcasound.net/mp3s/'
 
+// File names are stored raw, exactly as on the server (some contain "+").
+// Always build their URLs with assetUrl() from src/utils/assetUrl.mjs, never
+// by joining strings.
 export const HYDROPHONE_ARCHIVES = {
   lk: {
     title: 'Sounds from Lime Kiln State Park',
