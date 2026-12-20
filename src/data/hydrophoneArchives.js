@@ -7,6 +7,9 @@
 export const AUDIO_BASE_URL =
   'https://orcahome.s3.us-west-2.amazonaws.com/content/audio/mp3s/'
 
+// File names are stored raw, exactly as on the server (some contain "+").
+// Always build their URLs with assetUrl() from src/utils/assetUrl.mjs, never
+// by joining strings.
 export const HYDROPHONE_ARCHIVES = {
   lk: {
     title: 'Sounds from Lime Kiln State Park',

@@ -101,6 +101,8 @@ export const KIOSK_LOCATIONS = [
 
 // One entry per recording page. `location` is the site whose recordings are
 // listed under it (the same three thumbnails as that site's page).
+// File names are stored raw, exactly as on the server. Always build their URLs
+// with assetUrl() from src/utils/assetUrl.mjs, never by joining strings.
 export const KIOSK_SOUNDS = {
   ferry: {
     title: 'Ferry',
