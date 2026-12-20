@@ -2,8 +2,10 @@
 // rebuilt on this site. The text is the original page copy; the live streams
 // have ended, so the "Listen live" links are gone.
 //
-// The recordings still play from the old server. When #461 moves the old
-// audio files to S3, change AUDIO_BASE_URL and nothing else.
+// The recordings still play from the old server until #461 moves them to S3;
+// AUDIO_BASE_URL is the only thing that changes then. File names below are
+// stored raw, exactly as on the server (some contain "+"): always build the
+// URL with assetUrl() from src/utils/assetUrl.mjs, never by joining strings.
 export const AUDIO_BASE_URL = 'https://www.orcasound.net/mp3s/'
 
 export const HYDROPHONE_ARCHIVES = {
