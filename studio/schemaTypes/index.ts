@@ -12,7 +12,7 @@ import {homePage} from './homePage'
 import {learnPage} from './learnPage'
 import {moaContent} from './moaContent'
 import {navigation} from './navigation'
-import {collapsible, gallery} from './postFields'
+import {audioClip, collapsible, gallery} from './postFields'
 import {project} from './project'
 
 export const schemaTypes = [
@@ -29,6 +29,7 @@ export const schemaTypes = [
   blogPost,
   dataTable,
   gallery,
+  audioClip,
   collapsible,
   project,
   navigation,
