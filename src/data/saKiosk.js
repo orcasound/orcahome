@@ -3,9 +3,10 @@
 // with a map of 5 listening sites, one page per site, and one page per
 // recording. The copy is the original kiosk text, word for word.
 //
-// The recordings still play from the old server. When #461 moves the old
-// audio files to S3, change AUDIO_BASE_URL and nothing else.
-export const AUDIO_BASE_URL = 'https://www.orcasound.net/sakiosk/mp3s/'
+// The recordings play from the S3 copies made for #461 (s3://orcahome/content/audio/,
+// same paths as on orcasound.net).
+export const AUDIO_BASE_URL =
+  'https://orcahome.s3.us-west-2.amazonaws.com/content/audio/sakiosk/mp3s/'
 
 export const IMAGE_BASE_PATH = '/sakiosk/img/'
 
