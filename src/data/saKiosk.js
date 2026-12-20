@@ -3,10 +3,8 @@
 // with a map of 5 listening sites, one page per site, and one page per
 // recording. The copy is the original kiosk text, word for word.
 //
-// The recordings still play from the old server until #461 moves them to S3;
-// AUDIO_BASE_URL is the only thing that changes then. File names below are
-// stored raw, exactly as on the server: always build the URL with assetUrl()
-// from src/utils/assetUrl.mjs, never by joining strings.
+// The recordings still play from the old server. When #461 moves the old
+// audio files to S3, change AUDIO_BASE_URL and nothing else.
 export const AUDIO_BASE_URL = 'https://www.orcasound.net/sakiosk/mp3s/'
 
 export const IMAGE_BASE_PATH = '/sakiosk/img/'
@@ -102,6 +100,8 @@ export const KIOSK_LOCATIONS = [
 
 // One entry per recording page. `location` is the site whose recordings are
 // listed under it (the same three thumbnails as that site's page).
+// File names are stored raw, exactly as on the server. Always build their URLs
+// with assetUrl() from src/utils/assetUrl.mjs, never by joining strings.
 export const KIOSK_SOUNDS = {
   ferry: {
     title: 'Ferry',
