@@ -6,6 +6,7 @@ import KioskPanel from '../../../components/SaKiosk/KioskPanel'
 import KioskRecordings from '../../../components/SaKiosk/KioskRecordings'
 import { AUDIO_BASE_URL, KIOSK_SOUNDS } from '../../../data/saKiosk'
 import { getSiteChrome } from '../../../sanity/siteChrome'
+import { assetUrl } from '../../../utils/assetUrl.mjs'
 
 // One recording of the old kiosk: picture, player, text, and the other
 // recordings from the same site.
@@ -27,7 +28,7 @@ export default function SaKioskSound({ soundId }) {
           paragraphs={sound.paragraphs}
         >
           <KioskAudio
-            src={`${AUDIO_BASE_URL}${sound.file}`}
+            src={assetUrl(AUDIO_BASE_URL, sound.file)}
             soundId={soundId}
             title={sound.title}
           />
