@@ -63,8 +63,8 @@ audio or video players.
 How to use each one is in the Blog guide:
 [What you can put in a post](blog.md#what-you-can-put-in-a-post).
 
-The audio in the projects brought over from the old website still plays from
-orcasound.net. That's expected for now; don't remove those links.
+The audio in the projects brought over from the old website is linked from
+Orcasound's file storage (Amazon S3). Don't remove those links.
 
 ---
 

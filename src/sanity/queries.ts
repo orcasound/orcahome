@@ -455,7 +455,7 @@ export const BLOG_SLUGS_QUERY = `*[_type == "blogPost" && defined(slug.current)]
  * The body of a blog post or project page (shared schema in
  * studio/schemaTypes/postFields.ts). Images anywhere in it, including inside
  * galleries and collapsible sections, resolve to a CDN URL plus dimensions so
- * PostBody can size them.
+ * PostBody can size them. Uploaded audio (audioClip) resolves to its file URL.
  */
 const IMAGE_FIELDS = `
   "url": asset->url,
@@ -466,6 +466,12 @@ const POST_BODY = `body[]{
   ...,
   _type == "image" => { ${IMAGE_FIELDS}, alt, caption, alignment, size },
   _type == "gallery" => { ..., images[]{ ..., ${IMAGE_FIELDS}, alt, caption } },
+  _type == "audioClip" => {
+    ...,
+    "url": file.asset->url,
+    "mimeType": file.asset->mimeType,
+    "filename": file.asset->originalFilename
+  },
   _type == "collapsible" => {
     ...,
     body[]{ ..., _type == "image" => { ${IMAGE_FIELDS}, alt } }

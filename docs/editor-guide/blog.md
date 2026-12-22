@@ -120,6 +120,21 @@ Good for long lists, like references.
 
 ### Audio or a video
 
+**Upload an audio file:**
+
+1. Choose **Audio** in the toolbar.
+2. Drag in your audio file, or click to upload. It can be an `.mp3`, `.wav`,
+   `.ogg`, or `.m4a` file.
+3. Optionally, add a **Caption**: a line shown under the player, like what
+   you hear and when it was recorded.
+
+Readers see a player where you put the block. The file is kept in the Studio,
+so you don't need to put it anywhere else first. Short clips work best: a long
+recording takes a while to upload and to start playing. Prefer `.mp3`, which
+is much smaller than `.wav`.
+
+**Link to audio or a video that's already online:**
+
 The website turns a link to an audio file or a video into a player:
 
 1. On its own line, paste the address, for example
@@ -131,8 +146,9 @@ The website turns a link to an audio file or a video into a player:
 If the line is only the link, readers see just the player. If the link is
 inside a sentence, they see the sentence with the player under it.
 
-Audio files must end in `.mp3`, `.wav`, `.ogg`, or `.m4a`. Videos can be on
-YouTube or Vimeo, or an `.mp4` file.
+Linked audio files must end in `.mp3`, `.wav`, `.ogg`, or `.m4a`. Videos can
+be on YouTube or Vimeo, or an `.mp4` file. To show a video, put it on YouTube
+or Vimeo and link to it; videos can't be uploaded in the Studio.
 
 ---
 

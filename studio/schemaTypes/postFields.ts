@@ -90,6 +90,41 @@ export const collapsible = defineType({
   },
 })
 
+/**
+ * An uploaded audio file with an optional caption, shown as a player. The file
+ * is stored in Sanity and served from its CDN, so editors don't need to host
+ * it anywhere first. Links to audio hosted elsewhere still work as before.
+ */
+export const audioClip = defineType({
+  name: 'audioClip',
+  title: 'Audio',
+  type: 'object',
+  fields: [
+    defineField({
+      name: 'file',
+      title: 'Audio file',
+      description:
+        'An mp3, wav, ogg or m4a file. Short clips work best; long recordings are slow to upload.',
+      type: 'file',
+      options: {accept: 'audio/*'},
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: 'caption',
+      title: 'Caption',
+      description: 'Optional. Shown under the player, e.g. what you hear and when it was recorded.',
+      type: 'string',
+    }),
+  ],
+  preview: {
+    select: {caption: 'caption', filename: 'file.asset.originalFilename'},
+    prepare: ({caption, filename}) => ({
+      title: caption || filename || 'Audio',
+      subtitle: caption && filename ? `Audio · ${filename}` : 'Audio',
+    }),
+  },
+})
+
 /** The rich-text body of a blog post or project page. */
 export const postBodyField = defineField({
   name: 'body',
@@ -104,6 +139,7 @@ export const postBodyField = defineField({
       preview: imageLayoutPreview,
     }),
     defineArrayMember({type: 'gallery'}),
+    defineArrayMember({type: 'audioClip'}),
     defineArrayMember({type: 'dataTable'}),
     defineArrayMember({type: 'collapsible'}),
   ],

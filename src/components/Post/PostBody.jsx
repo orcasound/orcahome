@@ -361,6 +361,43 @@ const Gallery = ({ value }) => {
   )
 }
 
+// An audio file uploaded in Studio (the "Audio" block), with an optional
+// caption. `preload="none"` so nothing downloads until the reader presses play.
+const AudioClip = ({ value }) => {
+  if (!value?.url) return null
+  const label = value.caption || value.filename || 'Audio clip'
+  return (
+    <Box component="figure" sx={{ clear: 'both', mx: 0, my: 2 }}>
+      <Box
+        component="audio"
+        controls
+        preload="none"
+        aria-label={label}
+        onPlay={() =>
+          pushToDataLayer('audio_play', {
+            call_name: value.filename || value.url,
+            section: 'post_body',
+          })
+        }
+        sx={{ display: 'block', width: '100%' }}
+      >
+        <source src={value.url} type={value.mimeType || undefined} />
+        Your browser cannot play this recording.
+      </Box>
+      {value.caption && (
+        <Typography
+          component="figcaption"
+          variant="body2"
+          color="text.secondary"
+          sx={{ mt: 1 }}
+        >
+          {value.caption}
+        </Typography>
+      )}
+    </Box>
+  )
+}
+
 // A section hidden until the reader clicks its title (WordPress "details"
 // block), e.g. a long reference list. Uses native <details>, so it works
 // without JavaScript and with the keyboard.
@@ -383,7 +420,8 @@ const Collapsible = ({ value }) => (
 )
 
 // Render Portable Text with the site's typography, matching the other Sanity
-// pages. Supports headings, lists, links, inline images, and audio.
+// pages. Supports headings, lists, links, inline images, and audio (linked or
+// uploaded).
 const portableComponents = {
   block: {
     normal: ({ children, value }) => {
@@ -507,6 +545,7 @@ const portableComponents = {
   types: {
     dataTable: DataTable,
     gallery: Gallery,
+    audioClip: AudioClip,
     collapsible: Collapsible,
     image: ({ value }) => {
       if (!value?.url) return null
